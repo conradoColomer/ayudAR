@@ -130,7 +130,7 @@ function renderUbicacion() {
       <label for="input-direccion">Dirección (opcional)</label>
       <input type="text" id="input-direccion" placeholder="Solo si es un punto de encuentro">
     </div>
-    <div class="card" style="background: #FFF3E0; border: 1px solid #FFE0B2;">
+    <div class="card" style="background: var(--color-tinte); border: 1px solid var(--color-borde);">
       <p style="font-size: 0.9rem;">🔒 Tu dirección exacta no se muestra públicamente. Solo se comparte cuando una ONG acepta la donación.</p>
     </div>
     <button class="btn btn-acento mt-16" id="btn-revisar">Revisar publicación</button>
