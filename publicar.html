@@ -19,14 +19,26 @@
 
   <main class="main-content">
 
-    <!-- Paso 0: elegir categoría -->
-    <section id="paso-categoria" class="card">
-      <h2>¿Qué querés donar?</h2>
-      <p class="text-center mb-16" style="color: var(--color-texto-claro);">Elegí una categoría para empezar</p>
-      <div id="categorias-lista" style="display: flex; flex-direction: column; gap: 12px;">
-        <!-- Se llena con JS -->
-      </div>
-    </section>
+    <!-- Barra de progreso -->
+    <div class="progress-bar" id="progress-bar">
+      <div class="progress-dot active" data-step="0"></div>
+      <div class="progress-line" data-line="0"></div>
+      <div class="progress-dot" data-step="1"></div>
+      <div class="progress-line" data-line="1"></div>
+      <div class="progress-dot" data-step="2"></div>
+      <div class="progress-line" data-line="2"></div>
+      <div class="progress-dot" data-step="3"></div>
+      <div class="progress-line" data-line="3"></div>
+      <div class="progress-dot" data-step="4"></div>
+    </div>
+
+    <!-- Título del paso -->
+    <h2 id="paso-titulo" class="mb-16">¿Qué querés donar?</h2>
+
+    <!-- Contenedor dinámico del paso -->
+    <div id="paso-contenido">
+      <!-- Se llena con JS -->
+    </div>
 
   </main>
 

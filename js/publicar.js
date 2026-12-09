@@ -1,4 +1,4 @@
-/* ayudAR — Flujo de publicación paso a paso */
+/* ayudAR — Flujo de publicación paso a paso (T1.2) */
 
 // Datos: categorías y subcategorías (del documento de idea)
 const CATEGORIAS = [
@@ -10,46 +10,87 @@ const CATEGORIAS = [
   { id: 'otros', nombre: 'Otros', icono: '📋', sub: ['Sin categoría específica'] }
 ];
 
+const TITULOS_PASO = [
+  '¿Qué querés donar?',
+  '¿Qué estás donando?',
+  '📷 Una foto',
+  '📍 ¿Dónde estás?',
+  '📝 Contanos más',
+  '✅ Revisá todo'
+];
+
 // Estado del flujo
 let flujo = {
-  paso: 0,  // 0=categoría, 1=subcategoría, 2=foto, 3=ubicación, 4=confirmar
+  paso: 0,
   categoria: null,
   subcategoria: null,
-  descripcion: '',
   foto: null,
-  ubicacion: null
+  fotoNombre: '',
+  barrio: '',
+  direccion: '',
+  descripcion: ''
 };
 
 // DOM
-const categoriasLista = document.getElementById('categorias-lista');
+const pasoContenido = document.getElementById('paso-contenido');
+const pasoTitulo = document.getElementById('paso-titulo');
+const progressBar = document.getElementById('progress-bar');
 
-// Renderizar categorías
+// Actualizar barra de progreso
+function actualizarProgreso() {
+  const dots = progressBar.querySelectorAll('.progress-dot');
+  const lines = progressBar.querySelectorAll('.progress-line');
+
+  dots.forEach((dot, i) => {
+    dot.classList.remove('active', 'done');
+    if (i < flujo.paso) dot.classList.add('done');
+    else if (i === flujo.paso) dot.classList.add('active');
+  });
+
+  lines.forEach((line, i) => {
+    line.classList.remove('done');
+    if (i < flujo.paso) line.classList.add('done');
+  });
+}
+
+// Título del paso actual
+function actualizarTitulo() {
+  pasoTitulo.textContent = TITULOS_PASO[flujo.paso];
+}
+
+// ===================== PASO 0: Categoría =====================
 function renderCategorias() {
-  categoriasLista.innerHTML = CATEGORIAS.map(cat => `
-    <button class="cat-btn" data-cat="${cat.id}">
-      <span class="cat-icon">${cat.icono}</span>
-      <span>${cat.nombre}</span>
-    </button>
-  `).join('');
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">Elegí una categoría para empezar</p>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
+      ${CATEGORIAS.map(cat => `
+        <button class="cat-btn" data-cat="${cat.id}">
+          <span class="cat-icon">${cat.icono}</span>
+          <span>${cat.nombre}</span>
+        </button>
+      `).join('')}
+    </div>
+  `;
 
-  categoriasLista.querySelectorAll('.cat-btn').forEach(btn => {
+  pasoContenido.querySelectorAll('.cat-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const catId = btn.dataset.cat;
-      const cat = CATEGORIAS.find(c => c.id === catId);
-      flujo.categoria = cat;
+      flujo.categoria = CATEGORIAS.find(c => c.id === catId);
       flujo.paso = 1;
       renderSubcategorias();
     });
   });
 }
 
-// Renderizar subcategorías
+// ===================== PASO 1: Subcategoría =====================
 function renderSubcategorias() {
-  const card = document.getElementById('paso-categoria');
-  card.innerHTML = `
-    <h2>¿Qué estás donando?</h2>
-    <p class="text-center mb-16" style="color: var(--color-texto-claro);">${flujo.categoria.icono} ${flujo.categoria.nombre}</p>
-    <div style="display: flex; flex-direction: column; gap: 12px;">
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">${flujo.categoria.icono} ${flujo.categoria.nombre}</p>
+    <div style="display: flex; flex-direction: column; gap: 10px;">
       ${flujo.categoria.sub.map(sub => `
         <button class="cat-btn" data-sub="${sub}">
           <span>${sub}</span>
@@ -59,7 +100,7 @@ function renderSubcategorias() {
     <button class="btn btn-secondary mt-16" id="btn-atras-sub">← Atrás</button>
   `;
 
-  card.querySelectorAll('[data-sub]').forEach(btn => {
+  pasoContenido.querySelectorAll('[data-sub]').forEach(btn => {
     btn.addEventListener('click', () => {
       flujo.subcategoria = btn.dataset.sub;
       flujo.paso = 2;
@@ -73,17 +114,17 @@ function renderSubcategorias() {
   });
 }
 
-// Renderizar paso de foto
+// ===================== PASO 2: Foto =====================
 function renderFoto() {
-  const card = document.getElementById('paso-categoria');
-  card.innerHTML = `
-    <h2>📷 Una foto</h2>
-    <p class="text-center mb-16" style="color: var(--color-texto-claro);">Sacá una foto de lo que donás. No tiene que ser perfecta.</p>
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">Sacá una foto de lo que donás. No tiene que ser perfecta, pero que se vea bien.</p>
     <div class="preview-img" id="preview-foto">
       <span>📷 Tocá para tomar o elegir foto</span>
     </div>
     <input type="file" id="input-foto" accept="image/*" capture="environment" style="display: none;">
-    <button class="btn btn-primario" id="btn-foto">Tomar foto</button>
+    <button class="btn btn-primario" id="btn-foto">📷 Tomar foto</button>
     <button class="btn btn-secondary mt-16" id="btn-sin-foto">Sin foto por ahora</button>
     <button class="btn btn-secondary mt-16" id="btn-atras-foto">← Atrás</button>
   `;
@@ -96,6 +137,7 @@ function renderFoto() {
   inputFoto.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (file) {
+      flujo.fotoNombre = file.name;
       const reader = new FileReader();
       reader.onload = (ev) => {
         flujo.foto = ev.target.result;
@@ -116,39 +158,38 @@ function renderFoto() {
   });
 }
 
-// Renderizar paso de ubicación
+// ===================== PASO 3: Ubicación =====================
 function renderUbicacion() {
-  const card = document.getElementById('paso-categoria');
-  card.innerHTML = `
-    <h2>📍 ¿Dónde estás?</h2>
-    <p class="text-center mb-16" style="color: var(--color-texto-claro);">Necesitamos saber tu zona para conectar con la ONG y el rider correctos.</p>
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">Necesitamos saber tu zona para conectar con la ONG y el rider correctos.</p>
     <div class="form-group">
-      <label for="input-barrio">Barrio / Zona</label>
-      <input type="text" id="input-barrio" placeholder="Ej: Pilar centro, Retiro, etc.">
+      <label for="input-barrio">Barrio / Zona *</label>
+      <input type="text" id="input-barrio" placeholder="Ej: Pilar centro, Retiro, etc." value="${flujo.barrio}">
     </div>
     <div class="form-group">
       <label for="input-direccion">Dirección (opcional)</label>
-      <input type="text" id="input-direccion" placeholder="Solo si es un punto de encuentro">
+      <input type="text" id="input-direccion" placeholder="Solo si es un punto de encuentro" value="${flujo.direccion}">
     </div>
     <div class="card" style="background: var(--color-tinte); border: 1px solid var(--color-borde);">
-      <p style="font-size: 0.9rem;">🔒 Tu dirección exacta no se muestra públicamente. Solo se comparte cuando una ONG acepta la donación.</p>
+      <p style="font-size: 0.85rem; margin: 0;">🔒 Tu dirección exacta no se muestra públicamente. Solo se comparte cuando una ONG acepta la donación.</p>
     </div>
-    <button class="btn btn-acento mt-16" id="btn-revisar">Revisar publicación</button>
+    <button class="btn btn-acento mt-16" id="btn-siguiente">Siguiente →</button>
     <button class="btn btn-secondary mt-16" id="btn-atras-ubi">← Atrás</button>
   `;
 
-  document.getElementById('btn-revisar').addEventListener('click', () => {
+  document.getElementById('btn-siguiente').addEventListener('click', () => {
     const barrio = document.getElementById('input-barrio').value.trim();
     if (!barrio) {
-      alert('Contanos al menos tu barrio o zona.');
+      document.getElementById('input-barrio').style.borderColor = '#ef4444';
+      document.getElementById('input-barrio').focus();
       return;
     }
-    flujo.ubicacion = {
-      barrio: barrio,
-      direccion: document.getElementById('input-direccion').value.trim()
-    };
+    flujo.barrio = barrio;
+    flujo.direccion = document.getElementById('input-direccion').value.trim();
     flujo.paso = 4;
-    renderConfirmacion();
+    renderDescripcion();
   });
 
   document.getElementById('btn-atras-ubi').addEventListener('click', () => {
@@ -157,15 +198,41 @@ function renderUbicacion() {
   });
 }
 
-// Renderizar confirmación
+// ===================== PASO 4: Descripción =====================
+function renderDescripcion() {
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">Contá más detalles: estado, cantidad, dimensiones... (opcional)</p>
+    <div class="form-group">
+      <label for="input-desc">Descripción</label>
+      <textarea id="input-desc" placeholder="Ej: 3 cajas con libros en buen estado, ideal para niños de primaria" rows="4">${flujo.descripcion}</textarea>
+    </div>
+    <button class="btn btn-acento" id="btn-revisar">Revisar publicación →</button>
+    <button class="btn btn-secondary mt-16" id="btn-atras-desc">← Atrás</button>
+  `;
+
+  document.getElementById('btn-revisar').addEventListener('click', () => {
+    flujo.descripcion = document.getElementById('input-desc').value.trim();
+    flujo.paso = 5;
+    renderConfirmacion();
+  });
+
+  document.getElementById('btn-atras-desc').addEventListener('click', () => {
+    flujo.paso = 3;
+    renderUbicacion();
+  });
+}
+
+// ===================== PASO 5: Confirmación =====================
 function renderConfirmacion() {
-  const card = document.getElementById('paso-categoria');
-  card.innerHTML = `
-    <h2>✅ ¿Todo bien?</h2>
-    <p class="text-center mb-16" style="color: var(--color-texto-claro);">Revisá los datos antes de publicar.</p>
+  actualizarProgreso();
+  actualizarTitulo();
+  pasoContenido.innerHTML = `
+    <p class="mb-16" style="color: var(--color-texto-claro);">Revisá los datos antes de publicar.</p>
 
     <div class="card">
-      ${flujo.foto ? `<div class="preview-img"><img src="${flujo.foto}" alt="Foto publicada"></div>` : ''}
+      ${flujo.foto ? `<div class="preview-img"><img src="${flujo.foto}" alt="Foto publicada"></div>` : `<div class="preview-img" style="height: 120px;"><span>📷 Sin foto</span></div>`}
       <div class="preview-row">
         <span class="preview-label">Categoría</span>
         <span class="preview-value">${flujo.categoria.icono} ${flujo.categoria.nombre}</span>
@@ -176,34 +243,44 @@ function renderConfirmacion() {
       </div>
       <div class="preview-row">
         <span class="preview-label">Ubicación</span>
-        <span class="preview-value">${flujo.ubicacion.barrio}${flujo.ubicacion.direccion ? ' — ' + flujo.ubicacion.direccion : ''}</span>
+        <span class="preview-value">${flujo.barrio}${flujo.direccion ? ' — ' + flujo.direccion : ''}</span>
       </div>
-    </div>
-
-    <div class="form-group">
-      <label for="input-desc">Descripción (opcional)</label>
-      <textarea id="input-desc" placeholder="Contá más detalles: estado, cantidad, dimensiones..."></textarea>
+      ${flujo.descripcion ? `<div class="preview-row" style="flex-direction: column; gap: 4px;">
+        <span class="preview-label">Descripción</span>
+        <span class="preview-value" style="font-weight: 400;">${flujo.descripcion}</span>
+      </div>` : ''}
     </div>
 
     <button class="btn btn-acento" id="btn-publicar">🚀 Publicar</button>
-    <button class="btn btn-secondary mt-16" id="btn-atras-conf">← Editar</button>
+    <button class="btn btn-secondary mt-16" id="btn-editar">← Editar</button>
   `;
 
   document.getElementById('btn-publicar').addEventListener('click', () => {
-    flujo.descripcion = document.getElementById('input-desc').value.trim();
     publicarDonacion();
   });
 
-  document.getElementById('btn-atras-conf').addEventListener('click', () => {
-    flujo.paso = 3;
-    renderUbicacion();
+  document.getElementById('btn-editar').addEventListener('click', () => {
+    flujo.paso = 4;
+    renderDescripcion();
   });
 }
 
-// Simular publicación
+// ===================== Publicar =====================
 function publicarDonacion() {
-  const card = document.getElementById('paso-categoria');
-  card.innerHTML = `
+  actualizarProgreso();
+  pasoTitulo.textContent = '¡Listo!';
+
+  const donaciones = JSON.parse(localStorage.getItem('ayudar_donaciones') || '[]');
+  const nueva = {
+    ...flujo,
+    id: Date.now(),
+    estado: 'pendiente',
+    fecha: new Date().toISOString()
+  };
+  donaciones.push(nueva);
+  localStorage.setItem('ayudar_donaciones', JSON.stringify(donaciones));
+
+  pasoContenido.innerHTML = `
     <div class="text-center" style="padding: 40px 0;">
       <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
       <h2>¡Publicado!</h2>
@@ -214,16 +291,6 @@ function publicarDonacion() {
       </div>
     </div>
   `;
-
-  // Guardar en localStorage como demo
-  const donaciones = JSON.parse(localStorage.getItem('ayudar_donaciones') || '[]');
-  donaciones.push({
-    ...flujo,
-    id: Date.now(),
-    estado: 'pendiente',
-    fecha: new Date().toISOString()
-  });
-  localStorage.setItem('ayudar_donaciones', JSON.stringify(donaciones));
 }
 
 // Inicializar
