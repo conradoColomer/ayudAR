@@ -125,6 +125,7 @@ function renderFoto() {
     </div>
     <input type="file" id="input-foto" accept="image/*" capture="environment" style="display: none;">
     <button class="btn btn-primario" id="btn-foto">📷 Tomar foto</button>
+    <button class="btn btn-primario mt-16" id="btn-siguiente-foto" style="display: none;">Siguiente →</button>
     <button class="btn btn-secondary mt-16" id="btn-sin-foto">Sin foto por ahora</button>
     <button class="btn btn-secondary mt-16" id="btn-atras-foto">← Atrás</button>
   `;
@@ -142,10 +143,21 @@ function renderFoto() {
       reader.onload = (ev) => {
         flujo.foto = ev.target.result;
         previewFoto.innerHTML = `<img src="${ev.target.result}" alt="Preview">`;
+        // Mostrar botón Siguiente después de cargar la foto
+        const btnSiguiente = document.getElementById('btn-siguiente-foto');
+        if (btnSiguiente) btnSiguiente.style.display = 'flex';
       };
       reader.readAsDataURL(file);
     }
   });
+
+  const btnSiguienteFoto = document.getElementById('btn-siguiente-foto');
+  if (btnSiguienteFoto) {
+    btnSiguienteFoto.addEventListener('click', () => {
+      flujo.paso = 3;
+      renderUbicacion();
+    });
+  }
 
   document.getElementById('btn-sin-foto').addEventListener('click', () => {
     flujo.paso = 3;
