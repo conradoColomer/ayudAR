@@ -309,6 +309,10 @@ function renderConfirmacion() {
         <span class="preview-label">Descripción</span>
         <span class="preview-value" style="font-weight: 400;">${flujo.descripcion}</span>
       </div>` : ''}
+      <div class="preview-row" style="border-bottom: none; padding-top: 12px;">
+        <span class="preview-label">Estado</span>
+        <span class="preview-value" style="color: var(--color-texto-claro); font-size: 0.85rem;">⏳ Pendiente</span>
+      </div>
     </div>
 
     <button class="btn btn-acento" id="btn-publicar">🚀 Publicar</button>
