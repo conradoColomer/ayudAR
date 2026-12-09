@@ -1,9 +1,17 @@
 /* ayudAR — Flujo de publicación paso a paso (T1.2) */
 
-// Datos: categorías y subcategorías (del documento de idea)
+// Datos de ejemplo: categorías y subcategorías (del documento de idea)
+// Soporta 1 o 2 niveles de subcategorías (ej: Ropa → Adultos → Invierno)
 const CATEGORIAS = [
   { id: 'mudanza', nombre: 'Mudanza', icono: '📦', sub: ['Juguetes', 'Libros', 'Vajilla', 'Decoración', 'Otros'] },
-  { id: 'ropa', nombre: 'Ropa y calzado', icono: '👕', sub: ['Adultos — Invierno', 'Adultos — Verano', 'Niños', 'Calzado', 'Accesorios'] },
+  {
+    id: 'ropa', nombre: 'Ropa y calzado', icono: '👕', sub: [
+      { nombre: 'Adultos', sub: ['Invierno', 'Verano'] },
+      { nombre: 'Niños', sub: ['Invierno', 'Verano'] },
+      'Calzado',
+      'Accesorios'
+    ]
+  },
   { id: 'hogar', nombre: 'Hogar y muebles', icono: '🏠', sub: ['Muebles', 'Electrodomésticos', 'Herramientas', 'Otros'] },
   { id: 'tech', nombre: 'Tecnología', icono: '💻', sub: ['Celulares', 'Computadoras', 'Tablets', 'Periféricos', 'Otros'] },
   { id: 'alimentos', nombre: 'Alimentos no perecederos', icono: '🥫', sub: ['Enlatados', 'Arroz y legumbres', 'Latas', 'Otros'] },
@@ -84,33 +92,73 @@ function renderCategorias() {
   });
 }
 
-// ===================== PASO 1: Subcategoría =====================
+// ===================== PASO 1: Subcategoría (1 o 2 niveles) =====================
 function renderSubcategorias() {
   actualizarProgreso();
   actualizarTitulo();
   pasoContenido.innerHTML = `
     <p class="mb-16" style="color: var(--color-texto-claro);">${flujo.categoria.icono} ${flujo.categoria.nombre}</p>
-    <div style="display: flex; flex-direction: column; gap: 10px;">
-      ${flujo.categoria.sub.map(sub => `
-        <button class="cat-btn" data-sub="${sub}">
-          <span>${sub}</span>
-        </button>
-      `).join('')}
-    </div>
+    <div style="display: flex; flex-direction: column; gap: 10px;" id="sub-list"></div>
     <button class="btn btn-secondary mt-16" id="btn-atras-sub">← Atrás</button>
   `;
 
-  pasoContenido.querySelectorAll('[data-sub]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      flujo.subcategoria = btn.dataset.sub;
-      flujo.paso = 2;
-      renderFoto();
-    });
-  });
+  renderSubNivel(flujo.categoria.sub, 'sub-list', null);
 
   document.getElementById('btn-atras-sub').addEventListener('click', () => {
     flujo.paso = 0;
     renderCategorias();
+  });
+}
+
+// Renderiza un nivel de subcategorías (soporta anidados)
+function renderSubNivel(items, containerId, parentPath) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  items.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'cat-btn';
+
+    const displayName = parentPath ? `${parentPath} / ${item.nombre || item}` : (item.nombre || item);
+    btn.innerHTML = `<span>${displayName}</span>`;
+
+    const isObj = typeof item === 'object' && item.sub;
+    const subValue = isObj ? item.nombre : item;
+
+    if (isObj) {
+      // Tiene sub-sub-categorías: mostrar nivel intermedio
+      btn.addEventListener('click', () => {
+        const newContainerId = 'sub-list-' + Date.now();
+        const newDiv = document.createElement('div');
+        newDiv.id = newContainerId;
+        newDiv.style.cssText = 'margin-left: 16px; margin-top: 8px;';
+        container.appendChild(newDiv);
+
+        // Botón volver a este nivel
+        const backBtn = document.createElement('button');
+        backBtn.className = 'cat-btn';
+        backBtn.style.marginTop = '8px';
+        backBtn.innerHTML = `<span>← Volver a ${parentPath || flujo.categoria.nombre}</span>`;
+        backBtn.addEventListener('click', () => {
+          newDiv.remove();
+          backBtn.remove();
+        });
+        container.appendChild(backBtn);
+
+        renderSubNivel(item.sub, newContainerId, displayName);
+      });
+    } else {
+      // Es una subcategoría final: seleccionar y avanzar
+      btn.addEventListener('click', () => {
+        flujo.subcategoria = subValue;
+        flujo.paso = 2;
+        renderFoto();
+      });
+    }
+
+    container.appendChild(btn);
   });
 }
 
