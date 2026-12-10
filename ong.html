@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ONG — ayudAR</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">ayud<span>AR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="publicar.html">Publicar</a></li>
+      <li><a href="ong.html">ONG</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <h1 id="paso-titulo" class="mb-16" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em;">Donaciones cercanas</h1>
+
+    <!-- Filtros -->
+    <div class="filtro-grid" id="filtro-grid"></div>
+
+    <!-- Listado -->
+    <div id="donaciones-list"></div>
+
+    <!-- Estado vacío -->
+    <div id="estado-vacio" class="hidden text-center" style="padding: 40px 0;">
+      <div style="font-size: 3rem; margin-bottom: 16px;">📭</div>
+      <h2>Sin donaciones</h2>
+      <p class="mt-16" style="color: var(--color-texto-claro);">No hay publicaciones en esta categoría. ¡Volvé pronto!</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>ayudAR · Buenos Aires, Argentina · 2026</p>
+  </footer>
+
+  <script src="js/ong.js"></script>
+</body>
+</html>
