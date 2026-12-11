@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, 1-scale=1.0">
+  <title>Rider — ayudAR</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">ayud<span>AR</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="publicar.html">Publicar</a></li>
+      <li><a href="ong.html">ONG</a></li>
+      <li><a href="rider.html">Rider</a></li>
+    </ul>
+  </nav>
+
+  <main class="main-content">
+    <h1 id="paso-titulo" class="mb-16" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em;">Viajes disponibles</h1>
+
+    <!-- Mapa simulado -->
+    <div id="mapa-simulado" class="card" style="padding: 0; overflow: hidden; margin-bottom: 16px;">
+      <div id="mapa-canvas" style="width: 100%; height: 200px; background: var(--color-tinte); position: relative; display: flex; align-items: center; justify-content: center;">
+        <div style="text-align: center; color: var(--color-texto-claro);">
+          <div style="font-size: 2.5rem; margin-bottom: 8px;">🗺️</div>
+          <p style="font-size: 0.85rem;">Mapa de donaciones cercanas</p>
+        </div>
+        <!-- Pines se agregan dinámicamente -->
+        <div id="mapa-pines"></div>
+      </div>
+    </div>
+
+    <!-- Listado de viajes -->
+    <div id="viajes-list"></div>
+
+    <!-- Estado vacío -->
+    <div id="estado-vacio-rider" class="hidden text-center" style="padding: 40px 0;">
+      <div style="font-size: 3rem; margin-bottom: 16px;">🏍️</div>
+      <h2>Sin viajes disponibles</h2>
+      <p class="mt-16" style="color: var(--color-texto-claro);">No hay donaciones que necesiten retiro ahora. ¡Volvé pronto!</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>ayudAR · Buenos Aires, Argentina · 2026</p>
+  </footer>
+
+  <script src="js/rider.js"></script>
+</body>
+</html>
