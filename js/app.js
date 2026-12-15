@@ -81,11 +81,15 @@ window.App = (() => {
 
   function _inicializar() {
     _migrar();
-    // Si no hay datos en localStorage, cargar desde AYUDAR_DATOS
-    if (_donaciones.length === 0 && window.AYUDAR_DATOS) {
-      _cargarDesdeDatos();
-    } else {
+    // Si ya se inicializó antes (hay datos en localStorage), cargarlos
+    if (_load(V2_PREFIX + 'iniciado', false)) {
       _cargarDesdeLocalStorage();
+    } else {
+      // Primera vez: cargar desde AYUDAR_DATOS y marcar como iniciado
+      if (window.AYUDAR_DATOS) {
+        _cargarDesdeDatos();
+      }
+      _save(V2_PREFIX + 'iniciado', true);
     }
   }
 
@@ -136,7 +140,7 @@ window.App = (() => {
       return _donaciones.filter(d => d.donanteId === filtro.donanteId);
     }
     if (filtro && filtro.ongId) {
-      return _donaciones.filter(d => d.aceptadaPor === filtro.ongId);
+      return _donaciones.filter(d => d.ongId === filtro.ongId);
     }
     return _donaciones.slice();
   }
