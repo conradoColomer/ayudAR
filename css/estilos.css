@@ -261,6 +261,247 @@ body {
 .mt-24 { margin-top: 24px; }
 .mb-16 { margin-bottom: 16px; }
 
+/* Login express */
+.login-input, .login-select {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  font-size: 1rem;
+  font-family: inherit;
+  background: var(--color-blanco);
+  color: var(--color-texto);
+  transition: border-color 0.2s ease;
+}
+
+.login-input:focus, .login-select:focus {
+  outline: none;
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(23, 37, 84, 0.1);
+}
+
+.login-input::placeholder {
+  color: var(--color-texto-claro);
+  opacity: 0.6;
+}
+
+/* Progress bar */
+.progress-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+  gap: 0;
+}
+
+.progress-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-borde);
+  transition: all 0.3s ease;
+}
+
+.progress-dot.active {
+  background: var(--color-primario);
+  transform: scale(1.2);
+}
+
+.progress-dot.done {
+  background: var(--color-primario-claro);
+}
+
+.progress-line {
+  width: 30px;
+  height: 2px;
+  background: var(--color-borde);
+  transition: all 0.3s ease;
+}
+
+.progress-line.done {
+  background: var(--color-primario-claro);
+}
+
+/* Cat buttons */
+.cat-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  background: var(--color-blanco);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--color-texto);
+  transition: all 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.cat-btn:hover {
+  border-color: var(--color-primario);
+  background: var(--color-tinte);
+}
+
+.cat-icon {
+  font-size: 1.3rem;
+}
+
+/* Preview */
+.preview-card {
+  background: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 20px;
+  margin-bottom: 16px;
+}
+
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-borde);
+  font-size: 0.95rem;
+}
+
+.preview-row:last-child {
+  border-bottom: none;
+}
+
+.preview-label {
+  color: var(--color-texto-claro);
+}
+
+.preview-value {
+  font-weight: 600;
+}
+
+/* Tarjetas de donación (ONG view) */
+.donacion-card {
+  background: var(--color-blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.donacion-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.donacion-card-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.donacion-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.donacion-badge.pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.donacion-badge.aceptada {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.donacion-foto {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  background: var(--color-borde);
+}
+
+.donacion-info {
+  font-size: 0.85rem;
+  color: var(--color-texto-claro);
+  margin-bottom: 4px;
+}
+
+.donacion-desc {
+  font-size: 0.9rem;
+  color: var(--color-texto);
+  margin-bottom: 12px;
+}
+
+.donacion-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.donacion-actions .btn {
+  padding: 10px 16px;
+  font-size: 0.9rem;
+}
+
+.btn-aceptar {
+  background: var(--color-primario);
+  color: var(--color-blanco);
+  border: none;
+}
+
+.btn-aceptar:hover {
+  background: var(--color-primario-oscuro);
+}
+
+.btn-rechazar {
+  background: var(--color-blanco);
+  color: var(--color-texto-claro);
+  border: 1px solid var(--color-borde);
+}
+
+.btn-rechazar:hover {
+  background: var(--color-fondo);
+}
+
+/* Filtros de categoría */
+.filtro-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filtro-btn {
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--color-borde);
+  background: var(--color-blanco);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--color-texto-claro);
+  transition: all 0.2s ease;
+}
+
+.filtro-btn:hover {
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+.filtro-btn.activo {
+  background: var(--color-primario);
+  color: var(--color-blanco);
+  border-color: var(--color-primario);
+}
+
 /* ===================== UI: Toast ===================== */
 .ui-toast {
   position: fixed;
