@@ -36,8 +36,86 @@ let flujo = {
   fotoNombre: '',
   barrio: '',
   direccion: '',
-  descripcion: ''
+  descripcion: '',
+  donacionPendiente: null  // donación guardada en memoria, espera login
 };
+
+// ===================== Login post-publicación (modal) =====================
+function mostrarLoginExpress() {
+  actualizarProgreso();
+  pasoTitulo.textContent = '¡Casi listo!';
+
+  pasoContenido.innerHTML = `
+    <div class="text-center" style="padding: 20px 0;">
+      <div style="font-size: 3rem; margin-bottom: 16px;">👋</div>
+      <h2 style="font-size: 1.3rem; font-weight: 800; letter-spacing: -0.04em;">Para seguir, necesito que te presentes</h2>
+      <p class="mt-16" style="color: var(--color-texto-claro);">Tu donación ya está lista, solo faltan 2 datos para que la ONG pueda contactarte.</p>
+      <div class="mt-24" style="display: flex; flex-direction: column; gap: 12px;">
+        <input type="text" id="login-nombre" placeholder="Tu nombre" style="padding: 14px 16px; border: 1px solid var(--color-borde); border-radius: var(--radio); font-size: 1rem; font-family: inherit;">
+        <select id="login-barrio" style="padding: 14px 16px; border: 1px solid var(--color-borde); border-radius: var(--radio); font-size: 1rem; font-family: inherit; background: var(--color-blanco);">
+          <option value="">Tu barrio</option>
+        </select>
+      </div>
+      <button class="btn btn-acento mt-24" id="btn-confirmar-login">Confirmar y publicar</button>
+      <p class="mt-16" style="font-size: 0.8rem; color: var(--color-texto-claro);">Puedes cambiar esto después en tu perfil.</p>
+    </div>
+  `;
+
+  // Cargar barrios desde datos
+  const barrios = App.datos().barrios;
+  const select = document.getElementById('login-barrio');
+  Object.keys(barrios).sort().forEach(barrio => {
+    const opt = document.createElement('option');
+    opt.value = barrio;
+    opt.textContent = barrio.charAt(0).toUpperCase() + barrio.slice(1);
+    select.appendChild(opt);
+  });
+
+  document.getElementById('btn-confirmar-login').addEventListener('click', () => {
+    const nombre = document.getElementById('login-nombre').value.trim();
+    const barrio = document.getElementById('login-barrio').value;
+    if (!nombre || !barrio) {
+      UI.toast('Completá tu nombre y barrio');
+      return;
+    }
+    // Crear usuario demo y loguear
+    const nuevoUsuario = {
+      id: 'user-' + Date.now(),
+      nombre: nombre,
+      rol: 'donante',
+      barrio: barrio,
+      direccion: ''
+    };
+    App.entrar(nuevoUsuario);
+    // Guardar usuario en localStorage
+    const usuarios = App.datos().usuarios.slice();
+    usuarios.push(nuevoUsuario);
+    localStorage.setItem('ayudar_v2_usuarios', JSON.stringify(usuarios));
+    // Publicar la donación pendiente
+    if (flujo.donacionPendiente) {
+      App.crearDonacion(flujo.donacionPendiente);
+      UI.toast('¡Donación publicada! 🎉');
+      mostrarExito();
+    }
+  });
+}
+
+function mostrarExito() {
+  actualizarProgreso();
+  pasoTitulo.textContent = '¡Listo!';
+
+  pasoContenido.innerHTML = `
+    <div class="text-center" style="padding: 40px 0;">
+      <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
+      <h2>¡Publicado!</h2>
+      <p class="mt-16" style="color: var(--color-texto-claro);">Una vez que haya ONGs cercanas interesadas, te vamos a avisar. Podés seguir el estado desde "Mi ayuda".</p>
+      <p class="mt-24" style="font-size: 0.9rem; color: var(--color-texto-claro);">Estado actual: <strong>Pendiente</strong></p>
+      <div class="hero-buttons mt-24">
+        <a href="index.html" class="btn btn-primario">Volver al inicio</a>
+      </div>
+    </div>
+  `;
+}
 
 // DOM
 const pasoContenido = document.getElementById('paso-contenido');
@@ -331,30 +409,22 @@ function renderConfirmacion() {
 
 // ===================== Publicar =====================
 function publicarDonacion() {
-  actualizarProgreso();
-  pasoTitulo.textContent = '¡Listo!';
-
-  const donaciones = JSON.parse(localStorage.getItem('ayudar_donaciones') || '[]');
-  const nueva = {
-    ...flujo,
-    id: Date.now(),
-    estado: 'pendiente',
-    fecha: new Date().toISOString()
+  // Crear la donación en memoria (sin guardar aún)
+  flujo.donacionPendiente = {
+    categoria: flujo.categoria,
+    subcategoria: flujo.subcategoria,
+    barrio: flujo.barrio,
+    descripcion: flujo.descripcion
   };
-  donaciones.push(nueva);
-  localStorage.setItem('ayudar_donaciones', JSON.stringify(donaciones));
 
-  pasoContenido.innerHTML = `
-    <div class="text-center" style="padding: 40px 0;">
-      <div style="font-size: 4rem; margin-bottom: 16px;">🎉</div>
-      <h2>¡Publicado!</h2>
-      <p class="mt-16" style="color: var(--color-texto-claro);">Una vez que haya ONGs cercanas interesadas, te vamos a avisar. Podés seguir el estado desde "Mi ayuda".</p>
-      <p class="mt-24" style="font-size: 0.9rem; color: var(--color-texto-claro);">Estado actual: <strong>Pendiente</strong></p>
-      <div class="hero-buttons mt-24">
-        <a href="index.html" class="btn btn-primario">Volver al inicio</a>
-      </div>
-    </div>
-  `;
+  // Si ya hay sesión, publicar directo; si no, pedir login
+  if (App.usuarioActual()) {
+    App.crearDonacion(flujo.donacionPendiente);
+    UI.toast('¡Donación publicada! 🎉');
+    mostrarExito();
+  } else {
+    mostrarLoginExpress();
+  }
 }
 
 // Inicializar
