@@ -10,12 +10,10 @@ window.AYUDAR_DATOS = {
     'recoleta':      { lat: -34.5875, lng: -58.3974 },
     'caballito':     { lat: -34.6197, lng: -58.4372 },
     'flores':        { lat: -34.6253, lng: -58.4381 },
-    'villa Crespo':  { lat: -34.5947, lng: -58.4336 },
-    'villa Urquiza': { lat: -34.5453, lng: -58.4686 },
-    'alin':          { lat: -34.5572, lng: -58.4542 },
-    'san Telmo':     { lat: -34.6219, lng: -58.3719 },
-    'microcentro':   { lat: -34.6070, lng: -58.3720 },
-    'Puerto Madero': { lat: -34.6190, lng: -58.3630 },
+    'villa crespo':  { lat: -34.5947, lng: -58.4336 },
+    'villa urquiza': { lat: -34.5453, lng: -58.4686 },
+    'san telmo':     { lat: -34.6219, lng: -58.3719 },
+    'puerto madero': { lat: -34.6190, lng: -58.3630 },
     'almagro':       { lat: -34.6167, lng: -58.4197 },
     'banfield':      { lat: -34.7281, lng: -58.4153 },
     'lomas de Zamora': { lat: -34.7492, lng: -58.4069 },
@@ -127,7 +125,7 @@ window.AYUDAR_DATOS = {
     { id: 'user-1', nombre: 'Conrado', rol: 'donante', barrio: 'palermo', direccion: 'Av. Scalabrini Ortiz 1234' },
     { id: 'user-2', nombre: 'María', rol: 'donante', barrio: 'belgrano', direccion: 'Av. Cabildo 2345', moover: { activo: true, radioKm: 10, medio: 'bici' } },
     { id: 'ong-user-1', nombre: 'Fundación Semilla', rol: 'ong', barrio: 'palermo', direccion: 'Av. Santa Fe 1500' },
-    { id: 'ong-user-2', nombre: 'Centro San Martín', rol: 'ong-pendiente', barrio: 'flores', direccion: 'Av. Rivadavia 5600' },
+    { id: 'ong-user-2', nombre: 'Centro San Martín', rol: 'ong', ongId: 'ong-6', barrio: 'flores', direccion: 'Av. Rivadavia 5600' },
     { id: 'admin-1', nombre: 'Admin Potenciar', rol: 'admin', barrio: 'microcentro', direccion: 'Av. 9 de Julio 1' }
   ],
 
@@ -149,7 +147,7 @@ window.AYUDAR_DATOS = {
       estado: 'entregada',
       donanteId: 'user-1',
       fecha: '2026-12-05T10:00:00',
-      aceptadaPor: 'ong-1',
+      ongId: 'ong-1',
       fechaAceptacion: '2026-12-05T14:00:00',
       codigoEntrega: '4821'
     },
@@ -162,7 +160,7 @@ window.AYUDAR_DATOS = {
       estado: 'aceptada',
       donanteId: 'user-2',
       fecha: '2026-12-10T09:00:00',
-      aceptadaPor: 'ong-2',
+      ongId: 'ong-2',
       fechaAceptacion: '2026-12-10T16:00:00',
       via: 'retiro_ong'
     },
@@ -185,7 +183,7 @@ window.AYUDAR_DATOS = {
       estado: 'rechazada',
       donanteId: 'user-1',
       fecha: '2026-12-08T15:00:00',
-      aceptadaPor: 'ong-3',
+      ongId: 'ong-3',
       fechaAceptacion: '2026-12-08T18:00:00',
       fechaRechazo: '2026-12-09T10:00:00',
       rechazadaPor: 'ong-3'
