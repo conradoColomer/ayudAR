@@ -261,6 +261,99 @@ body {
 .mt-24 { margin-top: 24px; }
 .mb-16 { margin-bottom: 16px; }
 
+/* ===================== UI: Toast ===================== */
+.ui-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--color-primario);
+  color: var(--color-blanco);
+  padding: 12px 24px;
+  border-radius: var(--radio);
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 4px 16px rgba(23, 37, 84, 0.2);
+  z-index: 200;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  max-width: 90vw;
+  text-align: center;
+}
+
+.ui-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===================== UI: Badges de estado ===================== */
+.donacion-badge.badge-publicada {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.donacion-badge.badge-aceptada {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.donacion-badge.badge-rechazada {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.donacion-badge.badge-entregada {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.donacion-badge.badge-en_camino {
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.donacion-badge.badge-pendiente {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ===================== UI: Campanita de notificaciones ===================== */
+.nav-bell {
+  position: relative;
+}
+
+.nav-bell button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+  line-height: 1;
+}
+
+.nav-bell button:hover {
+  background: var(--color-tinte);
+}
+
+.notif-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ef4444;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  line-height: 18px;
+  border-radius: 9px;
+  text-align: center;
+  padding: 0 4px;
+}
+
 /* Ocultar secciones (para SPA interna) */
 .hidden {
   display: none !important;
