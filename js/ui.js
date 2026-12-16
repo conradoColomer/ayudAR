@@ -32,25 +32,35 @@ window.UI = {
   // ===================== Badge de estado =====================
   badgeEstado: function(estado) {
     var labels = {
-      'publicada':     'Publicada',
-      'pendiente':     'Pendiente',
-      'aceptada':      'Aceptada',
-      'rechazada':     'Rechazada',
-      'entregada':     'Entregada',
-      'en_camino':     'En camino',
-      'pendiente_aprobacion': 'Pendiente de aprobación'
+      'publicada':        'Publicada',
+      'aceptada':         'Aceptada',
+      'retiro_ong':       'La ONG lo retira',
+      'lleva_donante':    'Lo lleva el donante',
+      'buscando_moover':  'Buscando rider',
+      'moover_asignado':  'Rider asignado',
+      'en_camino':        'En camino',
+      'entregada':        'Entregada',
+      'recibida':         'Recibida',
+      'rechazada':        'Rechazada',
+      'sin_respuesta':    'Sin respuesta',
+      'cancelada':        'Cancelada'
     };
     var cls = {
-      'publicada':     'badge-publicada',
-      'pendiente':     'badge-pendiente',
-      'aceptada':      'badge-aceptada',
-      'rechazada':     'badge-rechazada',
-      'entregada':     'badge-entregada',
-      'en_camino':     'badge-en_camino',
-      'pendiente_aprobacion': 'badge-pendiente'
+      'publicada':        'badge-publicada',
+      'aceptada':         'badge-aceptada',
+      'retiro_ong':       'badge-retiro_ong',
+      'lleva_donante':    'badge-lleva_donante',
+      'buscando_moover':  'badge-buscando_moover',
+      'moover_asignado':  'badge-moover_asignado',
+      'en_camino':        'badge-en_camino',
+      'entregada':        'badge-entregada',
+      'recibida':         'badge-recibida',
+      'rechazada':        'badge-rechazada',
+      'sin_respuesta':    'badge-sin_respuesta',
+      'cancelada':        'badge-cancelada'
     };
     var label = labels[estado] || estado;
-    var klass = cls[estado] || 'badge-pendiente';
+    var klass = cls[estado] || 'badge-publicada';
     var span = document.createElement('span');
     span.className = 'donacion-badge ' + klass;
     span.textContent = label;
@@ -64,7 +74,7 @@ window.UI = {
     // Solo ejecutar una vez por página
     if (document.getElementById('ui-header')) return;
 
-    var perfil = App ? App.perfil : null;
+    var perfil = App ? App.usuarioActual() : null;
     var nombre = perfil ? perfil.nombre : 'ayudAR';
     var notif = this._notifCount;
 
