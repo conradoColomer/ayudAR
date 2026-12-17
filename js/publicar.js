@@ -1,22 +1,5 @@
 /* ayudAR — Flujo de publicación paso a paso (T1.2) */
-
-// Datos de ejemplo: categorías y subcategorías (del documento de idea)
-// Soporta 1 o 2 niveles de subcategorías (ej: Ropa → Adultos → Invierno)
-const CATEGORIAS = [
-  { id: 'mudanza', nombre: 'Mudanza', icono: '📦', sub: ['Juguetes', 'Libros', 'Vajilla', 'Decoración', 'Otros'] },
-  {
-    id: 'ropa', nombre: 'Ropa y calzado', icono: '👕', sub: [
-      { nombre: 'Adultos', sub: ['Invierno', 'Verano'] },
-      { nombre: 'Niños', sub: ['Invierno', 'Verano'] },
-      'Calzado',
-      'Accesorios'
-    ]
-  },
-  { id: 'hogar', nombre: 'Hogar y muebles', icono: '🏠', sub: ['Muebles', 'Electrodomésticos', 'Herramientas', 'Otros'] },
-  { id: 'tech', nombre: 'Tecnología', icono: '💻', sub: ['Celulares', 'Computadoras', 'Tablets', 'Periféricos', 'Otros'] },
-  { id: 'alimentos', nombre: 'Alimentos no perecederos', icono: '🥫', sub: ['Enlatados', 'Arroz y legumbres', 'Latas', 'Otros'] },
-  { id: 'otros', nombre: 'Otros', icono: '📋', sub: ['Sin categoría específica'] }
-];
+/* Usa AYUDAR_DATOS.categorias y AYUDAR_DATOS.barrios (T3.5) */
 
 const TITULOS_PASO = [
   '¿Qué querés donar?',
@@ -78,7 +61,7 @@ function mostrarLoginExpress() {
       UI.toast('Completá tu nombre y barrio');
       return;
     }
-    // Crear usuario demo y loguear
+    // Crear usuario y loguear (T3.5: sin localStorage directo)
     const nuevoUsuario = {
       id: 'user-' + Date.now(),
       nombre: nombre,
@@ -87,10 +70,12 @@ function mostrarLoginExpress() {
       direccion: ''
     };
     App.entrar(nuevoUsuario);
-    // Guardar usuario en localStorage
-    const usuarios = App.datos().usuarios.slice();
-    usuarios.push(nuevoUsuario);
-    localStorage.setItem('ayudar_v2_usuarios', JSON.stringify(usuarios));
+    // Guardar usuario en el array de datos y en localStorage
+    const datos = App.datos();
+    if (datos) {
+      datos.usuarios.push(nuevoUsuario);
+      localStorage.setItem('ayudar_v2_usuarios', JSON.stringify(datos.usuarios));
+    }
     // Publicar la donación pendiente
     if (flujo.donacionPendiente) {
       App.crearDonacion(flujo.donacionPendiente);
@@ -148,10 +133,11 @@ function actualizarTitulo() {
 function renderCategorias() {
   actualizarProgreso();
   actualizarTitulo();
+  const cats = (App.datos && App.datos().categorias) || [];
   pasoContenido.innerHTML = `
     <p class="mb-16" style="color: var(--color-texto-claro);">Elegí una categoría para empezar</p>
     <div style="display: flex; flex-direction: column; gap: 10px;">
-      ${CATEGORIAS.map(cat => `
+      ${cats.map(cat => `
         <button class="cat-btn" data-cat="${cat.id}">
           <span class="cat-icon">${cat.icono}</span>
           <span>${cat.nombre}</span>
@@ -300,11 +286,19 @@ function renderFoto() {
 function renderUbicacion() {
   actualizarProgreso();
   actualizarTitulo();
+  const barrios = App.datos() && App.datos().barrios ? Object.keys(App.datos().barrios).sort() : [];
+  const barrioOpts = barrios.map(b =>
+    `<option value="${b}" ${flujo.barrio === b ? 'selected' : ''}>${b.charAt(0).toUpperCase() + b.slice(1)}</option>`
+  ).join('');
+
   pasoContenido.innerHTML = `
     <p class="mb-16" style="color: var(--color-texto-claro);">Necesitamos saber tu zona para conectar con la ONG y el rider correctos.</p>
     <div class="form-group">
       <label for="input-barrio">Barrio / Zona *</label>
-      <input type="text" id="input-barrio" placeholder="Ej: Pilar centro, Retiro, etc." value="${flujo.barrio}">
+      <select id="input-barrio" style="padding: 14px 16px; border: 1px solid var(--color-borde); border-radius: var(--radio); font-size: 1rem; font-family: inherit; background: var(--color-blanco); width: 100%;">
+        <option value="">Tu barrio</option>
+        ${barrioOpts}
+      </select>
     </div>
     <div class="form-group">
       <label for="input-direccion">Dirección (opcional)</label>
@@ -318,10 +312,11 @@ function renderUbicacion() {
   `;
 
   document.getElementById('btn-siguiente').addEventListener('click', () => {
-    const barrio = document.getElementById('input-barrio').value.trim();
+    const barrioEl = document.getElementById('input-barrio');
+    const barrio = barrioEl.value.trim();
     if (!barrio) {
-      document.getElementById('input-barrio').style.borderColor = '#ef4444';
-      document.getElementById('input-barrio').focus();
+      barrioEl.style.borderColor = '#ef4444';
+      barrioEl.focus();
       return;
     }
     flujo.barrio = barrio;
@@ -427,7 +422,8 @@ function publicarDonacion() {
   }
 }
 
-// Inicializar
+// Inicializar (T3.5: UI.encabezado + barrios desde AYUDAR_DATOS)
 document.addEventListener('DOMContentLoaded', () => {
+  if (typeof UI !== 'undefined' && UI.encabezado) UI.encabezado();
   renderCategorias();
 });
