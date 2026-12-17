@@ -16,7 +16,7 @@ window.AYUDAR_DATOS = {
     'puerto madero': { lat: -34.6190, lng: -58.3630 },
     'almagro':       { lat: -34.6167, lng: -58.4197 },
     'banfield':      { lat: -34.7281, lng: -58.4153 },
-    'lomas de Zamora': { lat: -34.7492, lng: -58.4069 },
+    'lomas de zamora': { lat: -34.7492, lng: -58.4069 },
     'avellaneda':    { lat: -34.6643, lng: -58.3695 },
     'quilmes':       { lat: -34.7204, lng: -58.2543 },
     'moron':         { lat: -34.6564, lng: -58.6193 },
@@ -85,7 +85,7 @@ window.AYUDAR_DATOS = {
     {
       id: 'ong-4',
       nombre: 'Red Solidaria Villa Crespo',
-      barrio: 'villa Crespo',
+      barrio: 'villa crespo',
       estado: 'aprobada',
       categorias: ['ropa', 'alimentos'],
       horarios: 'Lun a Vie 10 a 16',
@@ -155,14 +155,13 @@ window.AYUDAR_DATOS = {
       id: 1700000002,
       categoria: { id: 'ropa', nombre: 'Ropa y calzado', icono: '👕' },
       subcategoria: 'Adultos / Invierno',
-      barrio: 'belgrano',
+      barrio: 'microcentro',
       descripcion: '5 camperas de lana talla M y L, poco uso.',
-      estado: 'aceptada',
+      estado: 'retiro_ong',
       donanteId: 'user-2',
       fecha: '2026-12-10T09:00:00',
       ongId: 'ong-2',
-      fechaAceptacion: '2026-12-10T16:00:00',
-      via: 'retiro_ong'
+      fechaAceptacion: '2026-12-10T16:00:00'
     },
     {
       id: 1700000003,
