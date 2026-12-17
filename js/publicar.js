@@ -149,7 +149,7 @@ function renderCategorias() {
   pasoContenido.querySelectorAll('.cat-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const catId = btn.dataset.cat;
-      flujo.categoria = CATEGORIAS.find(c => c.id === catId);
+      flujo.categoria = App.datos().categorias.find(c => c.id === catId);
       flujo.paso = 1;
       renderSubcategorias();
     });
