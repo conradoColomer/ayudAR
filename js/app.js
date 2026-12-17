@@ -109,8 +109,8 @@ window.App = (() => {
     }
   }
 
-  function entrar(usuario) {
-    _usuarioActual = usuario;
+  function entrar(id) {
+    _usuarioActual = _usuarios.find(u => u.id === id) || null;
     _guardarSesion();
   }
 
@@ -121,8 +121,8 @@ window.App = (() => {
 
   function requiereRol(rol) {
     if (!_usuarioActual) return false;
-    if (rol === 'donante') return _usuarioActual.rol === 'donante' || _usuarioActual.rol === 'donante-moover';
-    if (rol === 'ong') return _usuarioActual.rol === 'ong' || _usuarioActual.rol === 'ong-pendiente';
+    if (rol === 'donante') return _usuarioActual.rol === 'donante';
+    if (rol === 'ong') return _usuarioActual.rol === 'ong';
     if (rol === 'admin') return _usuarioActual.rol === 'admin';
     if (rol === 'moover') return _usuarioActual.moover && _usuarioActual.moover.activo;
     return false;
