@@ -25,6 +25,20 @@
   --radio: 12px;
   --sombra: 0 2px 8px rgba(23, 37, 84, 0.08);
   --max-ancho: 480px;              /* mobile-first */
+  /* Estados de donación */
+  --color-pendiente-bg: #fef3c7;
+  --color-pendiente-text: #92400e;
+  --color-aceptada-bg: #d1fae5;
+  --color-aceptada-text: #065f46;
+  --color-publicada-bg: #dbeafe;
+  --color-publicada-text: #1e40af;
+  --color-rechazada-bg: #fee2e2;
+  --color-rechazada-text: #991b1b;
+  --color-entregada-bg: #d1fae5;
+  --color-entregada-text: #065f46;
+  --color-en_camino-bg: #e0e7ff;
+  --color-en_camino-text: #3730a3;
+  --color-notif: #ef4444;
 }
 
 html {
@@ -410,13 +424,13 @@ body {
 }
 
 .donacion-badge.pendiente {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-pendiente-bg);
+  color: var(--color-pendiente-text);
 }
 
 .donacion-badge.aceptada {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-aceptada-bg);
+  color: var(--color-aceptada-text);
 }
 
 .donacion-foto {
@@ -530,33 +544,33 @@ body {
 
 /* ===================== UI: Badges de estado ===================== */
 .donacion-badge.badge-publicada {
-  background: #dbeafe;
-  color: #1e40af;
+  background: var(--color-publicada-bg);
+  color: var(--color-publicada-text);
 }
 
 .donacion-badge.badge-aceptada {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-aceptada-bg);
+  color: var(--color-aceptada-text);
 }
 
 .donacion-badge.badge-rechazada {
-  background: #fee2e2;
-  color: #991b1b;
+  background: var(--color-rechazada-bg);
+  color: var(--color-rechazada-text);
 }
 
 .donacion-badge.badge-entregada {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-entregada-bg);
+  color: var(--color-entregada-text);
 }
 
 .donacion-badge.badge-en_camino {
-  background: #e0e7ff;
-  color: #3730a3;
+  background: var(--color-en_camino-bg);
+  color: var(--color-en_camino-text);
 }
 
 .donacion-badge.badge-pendiente {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-pendiente-bg);
+  color: var(--color-pendiente-text);
 }
 
 /* ===================== UI: Campanita de notificaciones ===================== */
@@ -583,7 +597,7 @@ body {
   position: absolute;
   top: -2px;
   right: -2px;
-  background: #ef4444;
+  background: var(--color-notif);
   color: white;
   font-size: 0.65rem;
   font-weight: 700;
@@ -776,13 +790,13 @@ body {
 }
 
 .donacion-badge.pendiente {
-  background: #fef3c7;
-  color: #92400e;
+  background: var(--color-pendiente-bg);
+  color: var(--color-pendiente-text);
 }
 
 .donacion-badge.aceptada {
-  background: #d1fae5;
-  color: #065f46;
+  background: var(--color-aceptada-bg);
+  color: var(--color-aceptada-text);
 }
 
 .donacion-foto {
