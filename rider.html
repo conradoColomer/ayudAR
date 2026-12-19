@@ -8,15 +8,7 @@
 </head>
 <body>
 
-  <nav class="nav">
-    <a href="index.html" class="nav-logo">ayud<span>AR</span></a>
-    <ul class="nav-links">
-      <li><a href="index.html">Inicio</a></li>
-      <li><a href="publicar.html">Publicar</a></li>
-      <li><a href="ong.html">ONG</a></li>
-      <li><a href="rider.html">Rider</a></li>
-    </ul>
-  </nav>
+  <div id="app-header"></div>
 
   <main class="main-content">
     <h1 id="paso-titulo" class="mb-16" style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.04em;">Viajes disponibles</h1>
@@ -48,6 +40,10 @@
     <p>ayudAR · Buenos Aires, Argentina · 2026</p>
   </footer>
 
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ui.js"></script>
   <script src="js/rider.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => UI.encabezado());</script>
 </body>
 </html>

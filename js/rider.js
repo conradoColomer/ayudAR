@@ -1,23 +1,8 @@
-/* ayudAR — Pantalla Rider: viajes disponibles, mapa simulado y botón aceptar (T2.2) */
-
-// Cargar donaciones de localStorage
-function getDonaciones() {
-  return JSON.parse(localStorage.getItem('ayudar_donaciones') || '[]');
-}
-
-// Categorías para mostrar en las tarjetas
-const CATEGORIAS = [
-  { id: 'mudanza', nombre: 'Mudanza', icono: '📦' },
-  { id: 'ropa', nombre: 'Ropa', icono: '👕' },
-  { id: 'hogar', nombre: 'Hogar', icono: '🏠' },
-  { id: 'tech', nombre: 'Tecnología', icono: '💻' },
-  { id: 'alimentos', nombre: 'Alimentos', icono: '🥫' },
-  { id: 'otros', nombre: 'Otros', icono: '📋' }
-];
+/* ayudAR — Pantalla Rider: viajes disponibles, mapa simulado y botón aceptar (T2.2 → T3.7) */
 
 // ===================== Filtrar viajes disponibles =====================
 function getViajesDisponibles() {
-  const donaciones = getDonaciones();
+  const donaciones = App.donaciones();
   // Un viaje disponible es una donación aceptada que necesita rider (sin rider asignado aún)
   return donaciones.filter(d => d.estado === 'aceptada' && !d.riderAsignado);
 }
@@ -36,9 +21,11 @@ function renderMapa(viajes) {
     });
   }
 
+  const categorias = App.datos().categorias;
+
   viajes.slice(0, 8).forEach((d, i) => {
     const pos = posiciones[i] || { top: 50, left: 50 };
-    const cat = CATEGORIAS.find(c => c.id === d.categoria?.id);
+    const cat = categorias.find(c => c.id === d.categoria?.id);
     const icono = cat ? cat.icono : '📦';
 
     const pin = document.createElement('div');
@@ -87,26 +74,36 @@ function renderViajes() {
     const fecha = new Date(d.fecha);
     const fechaStr = fecha.toLocaleDateString('es-AR', { day: '2-digit', month: 'short' });
     const horaStr = fecha.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
-    const cat = CATEGORIAS.find(c => c.id === d.categoria?.id);
+    const cat = App.datos().categorias.find(c => c.id === d.categoria?.id);
     const nombreCat = cat ? cat.icono + ' ' + cat.nombre : 'Sin categoría';
 
     return `
       <div class="donacion-card viaje-card" data-id="${d.id}">
         <div class="donacion-card-header">
           <h3>${nombreCat}</h3>
-          <span class="donacion-badge aceptada">✅ Aceptada</span>
         </div>
         ${d.foto ? `<img src="${d.foto}" class="donacion-foto" alt="Foto de la donación">` : ''}
-        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}${d.direccion ? ' — ' + d.direccion : ''}</div>
+        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}</div>
         <div class="donacion-info">📅 ${fechaStr} a las ${horaStr}</div>
         ${d.descripcion ? `<div class="donacion-desc">${d.descripcion}</div>` : ''}
         <div class="donacion-info" style="font-size: 0.8rem; color: var(--color-texto-claro);">${d.subcategoria || ''}</div>
-        <div class="donacion-actions mt-16">
-          <button class="btn btn-aceptar" data-accion="aceptar-viaje" data-id="${d.id}">🏍️ Aceptar el viaje</button>
+        <div class="donacion-card-header" style="justify-content: space-between; margin-top: 8px;">
+          <span id="badge-${d.id}"></span>
+          <div class="donacion-actions">
+            <button class="btn btn-aceptar" data-accion="aceptar-viaje" data-id="${d.id}">🏍️ Aceptar el viaje</button>
+          </div>
         </div>
       </div>
     `;
   }).join('');
+
+  // Renderizar badges con UI.badgeEstado
+  viajes.forEach(d => {
+    const badgeContainer = document.getElementById('badge-' + d.id);
+    if (badgeContainer) {
+      badgeContainer.appendChild(UI.badgeEstado(d.estado));
+    }
+  });
 
   // Eventos de botones
   lista.querySelectorAll('.donacion-actions .btn').forEach(btn => {
@@ -119,20 +116,17 @@ function renderViajes() {
 
 // ===================== Manejar aceptar viaje =====================
 function manejarAccion(id) {
-  const donaciones = getDonaciones();
-  const idx = donaciones.findIndex(d => d.id === id);
+  const resultado = App.cambiarEstado(id, 'en_camino', {
+    riderAsignado: true,
+    fechaRetiro: new Date().toISOString()
+  });
 
-  if (idx === -1) return;
-
-  donaciones[idx].riderAsignado = true;
-  donaciones[idx].fechaRetiro = new Date().toISOString();
-  donaciones[idx].estado = 'en_camino';
-
-  localStorage.setItem('ayudar_donaciones', JSON.stringify(donaciones));
-  renderViajes();
-
-  // Feedback visual
-  alert('¡Viaje aceptado! El donante será notificado.');
+  if (resultado.ok) {
+    UI.toast('¡Viaje aceptado! El donante será notificado.');
+    renderViajes();
+  } else {
+    UI.toast('Error: ' + resultado.error);
+  }
 }
 
 // ===================== Inicializar =====================
