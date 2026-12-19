@@ -24,7 +24,8 @@ window.AYUDAR_DATOS = {
     'san isidro':    { lat: -34.4707, lng: -58.5275 },
     'vicente lopez': { lat: -34.5270, lng: -58.4780 },
     'tigre':         { lat: -34.4368, lng: -58.5993 },
-    'las conchas':   { lat: -34.4920, lng: -58.5130 }
+    'las conchas':   { lat: -34.4920, lng: -58.5130 },
+    'microcentro':   { lat: -34.6037, lng: -58.3816 }
   },
 
   // ===================== Categorías y subcategorías =====================
@@ -155,7 +156,7 @@ window.AYUDAR_DATOS = {
       id: 1700000002,
       categoria: { id: 'ropa', nombre: 'Ropa y calzado', icono: '👕' },
       subcategoria: 'Adultos / Invierno',
-      barrio: 'microcentro',
+      barrio: 'belgrano',
       descripcion: '5 camperas de lana talla M y L, poco uso.',
       estado: 'retiro_ong',
       donanteId: 'user-2',
