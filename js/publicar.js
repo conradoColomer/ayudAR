@@ -61,21 +61,8 @@ function mostrarLoginExpress() {
       UI.toast('Completá tu nombre y barrio');
       return;
     }
-    // Crear usuario y loguear (T3.5: sin localStorage directo)
-    const nuevoUsuario = {
-      id: 'user-' + Date.now(),
-      nombre: nombre,
-      rol: 'donante',
-      barrio: barrio,
-      direccion: ''
-    };
-    App.entrar(nuevoUsuario);
-    // Guardar usuario en el array de datos y en localStorage
-    const datos = App.datos();
-    if (datos) {
-      datos.usuarios.push(nuevoUsuario);
-      localStorage.setItem('ayudar_v2_usuarios', JSON.stringify(datos.usuarios));
-    }
+    // Registrar donante (usa App.registrarDonante: sin localStorage directo)
+    App.registrarDonante(nombre, barrio);
     // Publicar la donación pendiente
     if (flujo.donacionPendiente) {
       App.crearDonacion(flujo.donacionPendiente);

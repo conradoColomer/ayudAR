@@ -114,6 +114,21 @@ window.App = (() => {
     _guardarSesion();
   }
 
+  function registrarDonante(nombre, barrio) {
+    const nuevo = {
+      id: 'user-' + Date.now(),
+      nombre: nombre,
+      rol: 'donante',
+      barrio: barrio,
+      direccion: ''
+    };
+    _usuarios.push(nuevo);
+    _save(V2_PREFIX + 'usuarios', _usuarios);
+    _usuarioActual = nuevo;
+    _guardarSesion();
+    return nuevo;
+  }
+
   function salir() {
     _usuarioActual = null;
     _guardarSesion();
@@ -280,6 +295,7 @@ window.App = (() => {
     // Sesión
     usuarioActual: () => _usuarioActual,
     entrar,
+    registrarDonante,
     salir,
     requiereRol,
     // Donaciones
