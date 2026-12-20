@@ -3,8 +3,8 @@
 // ===================== Filtrar viajes disponibles =====================
 function getViajesDisponibles() {
   const donaciones = App.donaciones();
-  // Un viaje disponible es una donación aceptada que necesita rider (sin rider asignado aún)
-  return donaciones.filter(d => d.estado === 'aceptada' && !d.riderAsignado);
+  // Un viaje disponible es una donación buscando_moover (sin rider asignado aún)
+  return donaciones.filter(d => d.estado === 'buscando_moover' && !d.riderAsignado);
 }
 
 // ===================== Renderizar mapa simulado =====================
@@ -116,7 +116,7 @@ function renderViajes() {
 
 // ===================== Manejar aceptar viaje =====================
 function manejarAccion(id) {
-  const resultado = App.cambiarEstado(id, 'en_camino', {
+  const resultado = App.cambiarEstado(id, 'moover_asignado', {
     riderAsignado: true,
     fechaRetiro: new Date().toISOString()
   });

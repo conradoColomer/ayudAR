@@ -187,6 +187,17 @@ window.AYUDAR_DATOS = {
       fechaAceptacion: '2026-12-08T18:00:00',
       fechaRechazo: '2026-12-09T10:00:00',
       rechazadaPor: 'ong-3'
+    },
+    {
+      id: 1700000005,
+      categoria: { id: 'mudanza', nombre: 'Mudanza', icono: '📦' },
+      subcategoria: 'Juguetes',
+      barrio: 'palermo',
+      descripcion: '2 cajas con juguetes de madera, ideales para niños de 3 a 8 años.',
+      estado: 'buscando_moover',
+      donanteId: 'user-1',
+      fecha: '2026-12-19T10:00:00',
+      ongId: 'ong-1'
     }
   ]
 };
