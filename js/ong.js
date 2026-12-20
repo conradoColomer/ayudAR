@@ -52,7 +52,7 @@ function renderDonaciones() {
           <h3>${d.categoria ? d.categoria.icono + ' ' + d.categoria.nombre : 'Sin categoría'}</h3>
         </div>
         ${d.foto ? `<img src="${d.foto}" class="donacion-foto" alt="Foto de la donación">` : ''}
-        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}${d.direccion ? ' — ' + d.direccion : ''}</div>
+        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}${d.estado !== 'publicada' && d.direccion ? ' — ' + d.direccion : ''}</div>
         <div class="donacion-info">📅 ${fechaStr}</div>
         ${d.descripcion ? `<div class="donacion-desc">${d.descripcion}</div>` : ''}
         <div class="donacion-info" style="font-size: 0.8rem; color: var(--color-texto-claro);">${d.subcategoria || ''}</div>
