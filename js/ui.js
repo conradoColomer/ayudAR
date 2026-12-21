@@ -100,6 +100,10 @@ window.UI = {
         links.innerHTML = '<li><a href="index.html">Inicio</a></li>'
           + '<li><a href="publicar.html">Publicar</a></li>';
       }
+    } else {
+      // Sin sesión: links genéricos
+      links.innerHTML = '<li><a href="index.html">Inicio</a></li>'
+        + '<li><a href="publicar.html">Publicar</a></li>';
     }
 
     // Campanita con contador
