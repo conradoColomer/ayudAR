@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ayudAR — Elegí tu perfil</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <style>
+    .login-hero {
+      text-align: center;
+      padding: 32px 0 16px;
+    }
+    .login-hero h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--color-texto);
+      margin-bottom: 8px;
+    }
+    .login-hero p {
+      font-size: 0.95rem;
+      color: var(--color-texto-claro);
+    }
+    .perfil-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px 0;
+    }
+    .perfil-card {
+      background: var(--color-blanco);
+      border: 2px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .perfil-card:hover {
+      border-color: var(--color-primario);
+      background: var(--color-tinte);
+    }
+    .perfil-card:active {
+      transform: scale(0.98);
+    }
+    .perfil-icon {
+      font-size: 2rem;
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--color-tinte);
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .perfil-info {
+      flex: 1;
+    }
+    .perfil-info h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--color-texto);
+      margin-bottom: 2px;
+    }
+    .perfil-info .perfil-rol {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-primario);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 2px;
+    }
+    .perfil-info .perfil-desc {
+      font-size: 0.85rem;
+      color: var(--color-texto-claro);
+    }
+    .perfil-arrow {
+      font-size: 1.2rem;
+      color: var(--color-texto-claro);
+    }
+    .pendiente-badge {
+      display: inline-block;
+      background: var(--color-pendiente-bg);
+      color: var(--color-pendiente-text);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      margin-left: 6px;
+    }
+    .demo-reset {
+      text-align: center;
+      padding: 24px 0 16px;
+    }
+    .demo-reset .btn {
+      max-width: 280px;
+      margin: 0 auto;
+      font-size: 0.85rem;
+      padding: 10px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav">
+    <a href="index.html" class="nav-logo">ayud<span>AR</span></a>
+  </nav>
+
+  <main class="main-content">
+
+    <section class="login-hero">
+      <h1>Elegí quién sos</h1>
+      <p>Probá la app con un perfil de ejemplo</p>
+    </section>
+
+    <div class="perfil-grid" id="perfil-grid">
+      <!-- Se llena con JS -->
+    </div>
+
+    <div class="demo-reset">
+      <button type="button" class="btn btn-secondary" id="btn-reiniciar">🔄 Reiniciar demo</button>
+    </div>
+
+  </main>
+
+  <script src="js/datos.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/entrar.js"></script>
+
+</body>
+</html>
