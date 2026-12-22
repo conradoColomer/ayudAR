@@ -90,6 +90,75 @@
     }
   }
 
+  // ===================== Tabs Demo / Registro =====================
+  function setupTabs() {
+    var tabBtns = document.querySelectorAll('#login-tabs .tab-btn');
+    var panelDemo = document.getElementById('panel-demo');
+    var panelRegistro = document.getElementById('panel-registro');
+
+    for (var i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener('click', function() {
+        var tab = this.getAttribute('data-tab');
+        // Actualizar botones
+        for (var j = 0; j < tabBtns.length; j++) {
+          tabBtns[j].classList.remove('active');
+        }
+        this.classList.add('active');
+        // Mostrar panel correspondiente
+        if (tab === 'demo') {
+          panelDemo.style.display = 'block';
+          panelRegistro.style.display = 'none';
+        } else {
+          panelDemo.style.display = 'none';
+          panelRegistro.style.display = 'block';
+        }
+      });
+    }
+  }
+
+  // ===================== Registro simulado =====================
+  var BARRIOS = [
+    'Palermo', 'Belgrano', 'Flores', 'Caballito', 'Villa Crespo',
+    'San Telmo', 'Once', 'Chacarita', 'Almagro', 'Villa Urquiza',
+    'Colegiales', 'Liniers', 'Mataderos', 'Núñez', 'Villa del Parque',
+    'Villa Soldati', 'Parque Chacabuco', 'Parque Avellaneda', 'Saavedra',
+    'Villa Lugano', 'Villa Ortúzar', 'Palermo Chico', 'Belgrano R',
+    'Palermo Hollywood', 'Núñez Norte', 'Flores Norte'
+  ];
+
+  function setupRegistro() {
+    var form = document.getElementById('form-registro');
+    if (!form) return;
+
+    // Llenar selector de barrios
+    var select = document.getElementById('reg-barrio');
+    if (select) {
+      for (var i = 0; i < BARRIOS.length; i++) {
+        var opt = document.createElement('option');
+        opt.value = BARRIOS[i];
+        opt.textContent = BARRIOS[i];
+        select.appendChild(opt);
+      }
+    }
+
+    // Submit del formulario
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var nombre = document.getElementById('reg-nombre').value.trim();
+      var barrio = document.getElementById('reg-barrio').value;
+
+      if (!nombre || !barrio) {
+        UI.toast('Completá tu nombre y barrio');
+        return;
+      }
+
+      // Registrar donante
+      App.registrarDonante(nombre, barrio);
+      UI.toast('¡Bienvenido, ' + nombre + '!');
+      window.location.href = 'index.html';
+    });
+  }
+
   // ===================== Reiniciar demo =====================
   function reiniciarDemo() {
     App.reiniciarDemo();
@@ -100,6 +169,8 @@
   // ===================== Inicialización =====================
   document.addEventListener('DOMContentLoaded', function() {
     renderTarjetas();
+    setupTabs();
+    setupRegistro();
 
     var btnReiniciar = document.getElementById('btn-reiniciar');
     if (btnReiniciar) {

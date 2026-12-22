@@ -100,6 +100,66 @@
       font-size: 0.85rem;
       padding: 10px 20px;
     }
+    /* Tabs */
+    .login-tabs {
+      display: flex;
+      gap: 0;
+      margin: 16px 0;
+      border-bottom: 2px solid var(--color-borde);
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      padding: 10px 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--color-texto-claro);
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      color: var(--color-primario);
+      border-bottom-color: var(--color-primario);
+    }
+    .tab-btn:hover:not(.active) {
+      color: var(--color-texto);
+    }
+    /* Formulario de registro */
+    .registro-form {
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--color-texto);
+      margin-bottom: 4px;
+    }
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      border: 2px solid var(--color-borde);
+      border-radius: var(--radio);
+      background: var(--color-blanco);
+      color: var(--color-texto);
+      font-family: inherit;
+      box-sizing: border-box;
+      transition: border-color 0.2s ease;
+    }
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--color-primario);
+    }
   </style>
 </head>
 <body>
@@ -112,11 +172,37 @@
 
     <section class="login-hero">
       <h1>Elegí quién sos</h1>
-      <p>Probá la app con un perfil de ejemplo</p>
+      <p>Probá la app con un perfil de ejemplo o creá el tuyo</p>
     </section>
 
-    <div class="perfil-grid" id="perfil-grid">
-      <!-- Se llena con JS -->
+    <!-- Tabs Demo / Registro -->
+    <div class="login-tabs" id="login-tabs">
+      <button type="button" class="tab-btn active" data-tab="demo">Demo</button>
+      <button type="button" class="tab-btn" data-tab="registro">Registro</button>
+    </div>
+
+    <!-- Panel Demo -->
+    <div class="login-panel" id="panel-demo">
+      <div class="perfil-grid" id="perfil-grid">
+        <!-- Se llena con JS -->
+      </div>
+    </div>
+
+    <!-- Panel Registro -->
+    <div class="login-panel" id="panel-registro" style="display:none;">
+      <form id="form-registro" class="registro-form">
+        <div class="form-group">
+          <label for="reg-nombre">Tu nombre</label>
+          <input type="text" id="reg-nombre" placeholder="Ej: Ana" required autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label for="reg-barrio">Barrio de residencia</label>
+          <select id="reg-barrio" required>
+            <option value="">Elegí tu barrio</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-acento" style="width:100%; margin-top:8px;">Entrar como donante</button>
+      </form>
     </div>
 
     <div class="demo-reset">
