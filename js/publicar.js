@@ -409,8 +409,41 @@ function publicarDonacion() {
   }
 }
 
+// ===================== Control de sesión =====================
+function verificarSesionPublicar() {
+  const usuario = App.usuarioActual();
+  if (!usuario) {
+    // Sin sesión → mandar a entrar
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  // ONG pendiente → mostrar aviso de espera
+  if (usuario.rol === 'ong' && usuario.moover && usuario.moover.pendiente) {
+    pasoTitulo.textContent = '⏳ Cuenta en revisión';
+    pasoContenido.innerHTML = `
+      <div class="text-center" style="padding: 40px 0;">
+        <div style="font-size: 4rem; margin-bottom: 16px;">⏳</div>
+        <h2>Tu cuenta está en revisión</h2>
+        <p class="mt-16" style="color: var(--color-texto-claro);">Tu ONG está pendiente de aprobación por Potenciar Solidario. Una vez aprobada, podrás publicar y gestionar donaciones.</p>
+        <div class="hero-buttons mt-24">
+          <a href="index.html" class="btn btn-primario">Volver al inicio</a>
+        </div>
+      </div>
+    `;
+    return false;
+  }
+  // Solo donantes pueden publicar
+  if (!App.requiereRol('donante')) {
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  return true;
+}
+
 // Inicializar (T3.5: UI.encabezado + barrios desde AYUDAR_DATOS)
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof UI !== 'undefined' && UI.encabezado) UI.encabezado();
-  renderCategorias();
+  if (verificarSesionPublicar()) {
+    renderCategorias();
+  }
 });

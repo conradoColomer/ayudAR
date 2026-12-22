@@ -108,9 +108,39 @@ function manejarAccion(id, accion) {
   }
 }
 
+// ===================== Control de sesión =====================
+function verificarSesionONG() {
+  const usuario = App.usuarioActual();
+  if (!usuario) {
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  // ONG pendiente → mostrar aviso
+  if (usuario.rol === 'ong' && usuario.moover && usuario.moover.pendiente) {
+    document.getElementById('paso-contenido') || (document.body.innerHTML = `
+      <div class="text-center" style="padding: 40px 0;">
+        <div style="font-size: 4rem; margin-bottom: 16px;">⏳</div>
+        <h2>Tu cuenta está en revisión</h2>
+        <p class="mt-16" style="color: var(--color-texto-claro);">Tu ONG está pendiente de aprobación por Potenciar Solidario. Una vez aprobada, podrás gestionar donaciones.</p>
+        <div class="hero-buttons mt-24">
+          <a href="index.html" class="btn btn-primario">Volver al inicio</a>
+        </div>
+      </div>
+    `);
+    return false;
+  }
+  if (!App.requiereRol('ong')) {
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  return true;
+}
+
 // ===================== Inicializar =====================
 document.addEventListener('DOMContentLoaded', () => {
-  UI.encabezado();
-  renderFiltros();
-  renderDonaciones();
+  if (verificarSesionONG()) {
+    UI.encabezado();
+    renderFiltros();
+    renderDonaciones();
+  }
 });

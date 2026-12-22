@@ -129,7 +129,23 @@ function manejarAccion(id) {
   }
 }
 
+// ===================== Control de sesión =====================
+function verificarSesionRider() {
+  const usuario = App.usuarioActual();
+  if (!usuario) {
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  if (!App.requiereRol('moover')) {
+    window.location.href = 'entrar.html';
+    return false;
+  }
+  return true;
+}
+
 // ===================== Inicializar =====================
 document.addEventListener('DOMContentLoaded', () => {
-  renderViajes();
+  if (verificarSesionRider()) {
+    renderViajes();
+  }
 });
