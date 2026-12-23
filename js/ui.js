@@ -136,12 +136,6 @@ window.UI = {
     this._renderEncabezado();
   },
 
-  // ===================== Contador de notificaciones =====================
-  setNotifCount: function(n) {
-    this._notifCount = n;
-    this._renderEncabezado();
-  },
-
   addNotif: function(n) {
     this._notifCount += n || 1;
     this._renderEncabezado();
