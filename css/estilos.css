@@ -1081,6 +1081,11 @@ body {
   box-shadow: var(--sombra);
   padding: 16px;
   text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.ma-impacto-item:hover {
+  transform: translateY(-2px);
 }
 
 .ma-impacto-num {
@@ -1095,6 +1100,20 @@ body {
   font-size: 0.8rem;
   color: var(--color-texto-claro);
   font-weight: 500;
+}
+
+.ma-agradecimiento {
+  text-align: center;
+  padding: 16px;
+  margin-bottom: 24px;
+  background: var(--color-tinte);
+  border-radius: var(--radio);
+  font-size: 0.95rem;
+  color: var(--color-texto);
+}
+
+.ma-agradecimiento strong {
+  color: var(--color-primario);
 }
 
 .ma-pending-item {

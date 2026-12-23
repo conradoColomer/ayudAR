@@ -83,26 +83,38 @@
       ongsAlcanzadas.push(todas[i].ongId);
     }
   }
+  // Contar agradecimientos (donaciones recibidas con agradecimiento)
+  var agradecimientos = recibidas.filter(function(d) { return d.agradecimiento; }).length;
 
   var impactoGrid = document.getElementById('ma-impacto-grid');
   if (impactoGrid) {
     impactoGrid.innerHTML = ''
       + '<div class="ma-impacto-item">'
-      + '<span class="ma-impacto-num">' + recibidas.length + '</span>'
-      + '<span class="ma-impacto-label">Recibidas</span>'
+      + '<span class="ma-impacto-num">' + todas.length + '</span>'
+      + '<span class="ma-impacto-label">Objetos donados</span>'
       + '</div>'
       + '<div class="ma-impacto-item">'
-      + '<span class="ma-impacto-num">' + activas.length + '</span>'
-      + '<span class="ma-impacto-label">En curso</span>'
+      + '<span class="ma-impacto-num">' + recibidas.length + '</span>'
+      + '<span class="ma-impacto-label">Recibidas</span>'
       + '</div>'
       + '<div class="ma-impacto-item">'
       + '<span class="ma-impacto-num">' + ongsAlcanzadas.length + '</span>'
       + '<span class="ma-impacto-label">ONGs alcanzadas</span>'
       + '</div>'
       + '<div class="ma-impacto-item">'
-      + '<span class="ma-impacto-num">' + entregadasMano.length + '</span>'
-      + '<span class="ma-impacto-label">Entregas en mano</span>'
+      + '<span class="ma-impacto-num">' + agradecimientos + '</span>'
+      + '<span class="ma-impacto-label">Agradecimientos</span>'
       + '</div>';
+  }
+
+  // Mensaje de agradecimiento
+  var agrDiv = document.getElementById('ma-agradecimiento');
+  if (agrDiv) {
+    if (todas.length > 0) {
+      agrDiv.innerHTML = '<strong>¡Gracias por tu ayuda!</strong> Cada objeto que donás tiene una segunda vida.';
+    } else {
+      agrDiv.innerHTML = '<strong>¿Querés ayudar?</strong> Publicá tu primera donación y empezá a hacer la diferencia.';
+    }
   }
 
   // Renderizar acciones pendientes
