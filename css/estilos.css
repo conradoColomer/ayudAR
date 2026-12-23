@@ -609,6 +609,103 @@ body {
   padding: 0 4px;
 }
 
+/* ===================== UI: Panel de avisos ===================== */
+.avisos-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 300;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.avisos-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.avisos-list {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  background: var(--color-blanco);
+  height: 100%;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.avisos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.avisos-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-texto);
+}
+
+.avisos-cerrar {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  color: var(--color-texto-claro);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.avisos-cerrar:hover {
+  background: var(--color-tinte);
+}
+
+.avisos-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.aviso-item {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.aviso-item:last-child {
+  border-bottom: none;
+}
+
+.aviso-texto {
+  font-size: 0.95rem;
+  color: var(--color-texto);
+  margin-bottom: 4px;
+}
+
+.aviso-fecha {
+  font-size: 0.8rem;
+  color: var(--color-texto-claro);
+}
+
+.avisos-vacio {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--color-texto-claro);
+  font-size: 0.95rem;
+}
+
 /* Ocultar secciones (para SPA interna) */
 .hidden {
   display: none !important;

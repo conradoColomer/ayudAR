@@ -117,13 +117,11 @@ window.UI = {
 
     nav.appendChild(links);
 
-    // Click en campanita → toast
+    // Click en campanita → abrir/cerrar bandeja de avisos
     var bellBtn = document.getElementById('ui-bell');
     if (bellBtn) {
       bellBtn.addEventListener('click', function() {
-        UI._notifCount = 0;
-        UI._renderEncabezado();
-        UI.toast('No hay notificaciones nuevas');
+        UI.toggleAvisos();
       });
     }
   },
@@ -138,8 +136,130 @@ window.UI = {
     this._renderEncabezado();
   },
 
+  // ===================== Contador de notificaciones =====================
+  setNotifCount: function(n) {
+    this._notifCount = n;
+    this._renderEncabezado();
+  },
+
   addNotif: function(n) {
     this._notifCount += n || 1;
     this._renderEncabezado();
+  },
+
+  // ===================== Bandeja de avisos =====================
+  _avisosPanel: null,
+
+  _marcarLeidos: function() {
+    if (!App || !App.usuarioActual()) return;
+    var noLeidos = App.avisos(App.usuarioActual().id);
+    for (var i = 0; i < noLeidos.length; i++) {
+      noLeidos[i].leido = true;
+    }
+    App._avisos = noLeidos;
+    this._notifCount = 0;
+    this._renderEncabezado();
+  },
+
+  toggleAvisos: function() {
+    var self = this;
+
+    // Si ya está abierto, cerrarlo
+    if (this._avisosPanel) {
+      this._avisosPanel.remove();
+      this._avisosPanel = null;
+      this._marcarLeidos();
+      return;
+    }
+
+    var perfil = App ? App.usuarioActual() : null;
+    if (!perfil) {
+      this.toast('Iniciá sesión para ver tus avisos');
+      return;
+    }
+
+    var noLeidos = App.avisos(perfil.id);
+    var todos = [];
+
+    // Construir panel
+    var panel = document.createElement('div');
+    panel.className = 'avisos-panel';
+    panel.innerHTML = '<div class="avisos-overlay"></div>'
+      + '<div class="avisos-list">'
+      + '<div class="avisos-header">'
+      + '<h3>Tus avisos</h3>'
+      + '<button type="button" class="avisos-cerrar">✕</button>'
+      + '</div>'
+      + (noLeidos.length > 0
+        ? '<div class="avisos-items">' + noLeidos.map(function(a) {
+            return '<div class="aviso-item">'
+              + '<div class="aviso-texto">' + a.texto + '</div>'
+              + '<div class="aviso-fecha">' + new Date(a.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div>'
+              + '</div>';
+          }).join('') + '</div>'
+        : '<div class="avisos-vacio">No tenés avisos nuevos</div>');
+
+    panel.appendChild(document.createElement('div'));
+    // Rebuild properly
+    panel.className = 'avisos-panel';
+    panel.innerHTML = '';
+
+    var overlay = document.createElement('div');
+    overlay.className = 'avisos-overlay';
+    overlay.addEventListener('click', function() {
+      self._avisosPanel.remove();
+      self._avisosPanel = null;
+      self._marcarLeidos();
+    });
+
+    var listDiv = document.createElement('div');
+    listDiv.className = 'avisos-list';
+
+    var header = document.createElement('div');
+    header.className = 'avisos-header';
+    header.innerHTML = '<h3>Tus avisos</h3>';
+
+    var cerrarBtn = document.createElement('button');
+    cerrarBtn.type = 'button';
+    cerrarBtn.className = 'avisos-cerrar';
+    cerrarBtn.textContent = '✕';
+    cerrarBtn.addEventListener('click', function() {
+      self._avisosPanel.remove();
+      self._avisosPanel = null;
+      self._marcarLeidos();
+    });
+
+    header.appendChild(cerrarBtn);
+    listDiv.appendChild(header);
+
+    if (noLeidos.length > 0) {
+      var itemsDiv = document.createElement('div');
+      itemsDiv.className = 'avisos-items';
+      for (var i = 0; i < noLeidos.length; i++) {
+        var a = noLeidos[i];
+        var item = document.createElement('div');
+        item.className = 'aviso-item';
+        item.innerHTML = '<div class="aviso-texto">' + a.texto + '</div>'
+          + '<div class="aviso-fecha">' + new Date(a.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</div>';
+        itemsDiv.appendChild(item);
+      }
+      listDiv.appendChild(itemsDiv);
+    } else {
+      var vacio = document.createElement('div');
+      vacio.className = 'avisos-vacio';
+      vacio.textContent = 'No tenés avisos nuevos';
+      listDiv.appendChild(vacio);
+    }
+
+    panel.appendChild(overlay);
+    panel.appendChild(listDiv);
+    document.body.appendChild(panel);
+    this._avisosPanel = panel;
+  },
+
+  mostrarAvisoNuevo: function(idUsuario, texto) {
+    App.avisar(idUsuario, texto);
+    this.toast(texto);
+    this.addNotif(1);
   }
 };
