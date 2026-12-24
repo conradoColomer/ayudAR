@@ -98,6 +98,7 @@ window.UI = {
           + '<li><a href="rider.html" class="active">Rider</a></li>';
       } else {
         links.innerHTML = '<li><a href="index.html">Inicio</a></li>'
+          + '<li><a href="mi-ayuda.html">Mi ayuda</a></li>'
           + '<li><a href="publicar.html">Publicar</a></li>';
       }
     } else {

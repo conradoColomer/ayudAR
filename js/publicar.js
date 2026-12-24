@@ -83,6 +83,7 @@ function mostrarExito() {
       <p class="mt-16" style="color: var(--color-texto-claro);">Una vez que haya ONGs cercanas interesadas, te vamos a avisar. Podés seguir el estado desde "Mi ayuda".</p>
       <p class="mt-24" style="font-size: 0.9rem; color: var(--color-texto-claro);">Estado actual: <strong>Pendiente</strong></p>
       <div class="hero-buttons mt-24">
+        <a href="mi-ayuda.html" class="btn btn-acento">Ver en Mi ayuda</a>
         <a href="index.html" class="btn btn-primario">Volver al inicio</a>
       </div>
     </div>
