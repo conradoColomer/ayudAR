@@ -1138,6 +1138,76 @@ body {
   flex-shrink: 0;
 }
 
+/* ===================== Modal de elección de vía ===================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background: var(--color-blanco);
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 340px;
+  width: 90%;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.modal-content p {
+  margin: 0 0 20px;
+  color: var(--color-texto-claro);
+  font-size: 0.9rem;
+}
+
+.btn-via {
+  padding: 14px;
+  border: 2px solid var(--color-primario);
+  background: var(--color-blanco);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  color: var(--color-texto);
+  transition: all 0.2s ease;
+}
+
+.btn-via:hover {
+  background: var(--color-tinte);
+}
+
+.btn-cancelar-modal {
+  margin-top: 16px;
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: var(--color-fondo);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--color-texto-claro);
+  font-family: inherit;
+}
+
+.btn-cancelar-modal:hover {
+  background: var(--color-borde);
+}
+
 /* Media: compu */
 @media (min-width: 768px) {
   :root {

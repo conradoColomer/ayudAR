@@ -87,24 +87,105 @@ function renderDonaciones() {
   });
 }
 
-// ===================== Manejar aceptar/rechazar =====================
-function manejarAccion(id, accion) {
-  let nuevoEstado, extra;
+// ===================== Modal de elección de vía =====================
+function mostrarModalVia(id) {
+  const donacion = App.donaciones().find(d => d.id === id);
+  if (!donacion) return;
 
-  if (accion === 'aceptar') {
+  const overlay = document.createElement('div');
+  overlay.className = 'modal-overlay';
+  overlay.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:9999;';
+  overlay.innerHTML = `
+    <div class="modal-content" style="background:#fff;border-radius:16px;padding:24px;max-width:340px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+      <h3 style="margin:0 0 8px;font-size:1.1rem;">¿Cómo retiran la donación?</h3>
+      <p style="margin:0 0 20px;color:var(--color-texto-claro);font-size:0.9rem;">Elige una opción:</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <button class="btn-via" data-via="retiro_ong" style="padding:14px;border:2px solid var(--color-primario);background:#fff;border-radius:10px;font-size:0.95rem;font-weight:600;cursor:pointer;text-align:left;">
+          🏢 La retiramos nosotros
+        </button>
+        <button class="btn-via" data-via="traer_donante" style="padding:14px;border:2px solid var(--color-texto-claro);background:#fff;border-radius:10px;font-size:0.95rem;font-weight:600;cursor:pointer;text-align:left;">
+          📦 Necesitamos que nos lo acerquen
+        </button>
+      </div>
+      <button class="btn-cancelar-modal" style="margin-top:16px;width:100%;padding:10px;border:none;background:var(--color-fondo);border-radius:8px;font-size:0.85rem;cursor:pointer;color:var(--color-texto-claro);">
+        Cancelar
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  overlay.querySelector('[data-via="retiro_ong"]').addEventListener('click', () => {
+    document.body.removeChild(overlay);
+    aceptarVia(id, 'retiro_ong');
+  });
+
+  overlay.querySelector('[data-via="traer_donante"]').addEventListener('click', () => {
+    document.body.removeChild(overlay);
+    aceptarVia(id, 'traer_donante');
+  });
+
+  overlay.querySelector('.btn-cancelar-modal').addEventListener('click', () => {
+    document.body.removeChild(overlay);
+  });
+
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) document.body.removeChild(overlay);
+  });
+}
+
+// ===================== Aceptar con vía elegida =====================
+function aceptarVia(id, via) {
+  const donacion = App.donaciones().find(d => d.id === id);
+  if (!donacion) return;
+
+  let nuevoEstado, extra, mensajeDonante;
+
+  if (via === 'retiro_ong') {
+    nuevoEstado = 'retiro_ong';
+    extra = { aceptadaPor: 'ONG', fechaAceptacion: new Date().toISOString() };
+    mensajeDonante = 'La ONG aceptó tu donación y la va a retirar. Te avisarán por el chat para coordinar día y hora.';
+  } else {
+    // traer_donante: primero aceptada, luego se le ofrece al donante
     nuevoEstado = 'aceptada';
     extra = { aceptadaPor: 'ONG', fechaAceptacion: new Date().toISOString() };
-  } else if (accion === 'rechazar') {
-    nuevoEstado = 'rechazada';
-    extra = { rechazadaPor: 'ONG', fechaRechazo: new Date().toISOString() };
+    mensajeDonante = '¡La ONG aceptó tu donación! ¿Querés llevarla vos? Te avisamos los detalles.';
   }
 
   const resultado = App.cambiarEstado(id, nuevoEstado, extra);
   if (resultado.ok) {
-    UI.toast('Donación ' + accion + ' correctamente');
+    UI.toast('Donación aceptada correctamente');
+
+    // Si es "traer_donante", avisar al donante
+    if (via === 'traer_donante' && donacion.donanteId) {
+      App.avisar(donacion.donanteId, mensajeDonante, 'mi-ayuda.html');
+    }
+
     renderDonaciones();
   } else {
     UI.toast('Error: ' + resultado.error);
+  }
+}
+
+// ===================== Manejar aceptar/rechazar =====================
+function manejarAccion(id, accion) {
+  if (accion === 'aceptar') {
+    mostrarModalVia(id);
+    return;
+  }
+
+  if (accion === 'rechazar') {
+    const resultado = App.cambiarEstado(id, 'rechazada', {
+      rechazadaPor: 'ONG',
+      fechaRechazo: new Date().toISOString()
+    });
+    if (resultado.ok) {
+      UI.toast('Donación rechazada correctamente');
+      renderDonaciones();
+    } else {
+      UI.toast('Error: ' + resultado.error);
+    }
+    return;
   }
 }
 
