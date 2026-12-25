@@ -256,5 +256,158 @@ window.UI = {
     App.avisar(idUsuario, texto);
     this.toast(texto);
     this.addNotif(1);
+  },
+
+  // ===================== Chat simulado =====================
+  _chatPanel: null,
+
+  chat: function(idDonacion) {
+    var self = this;
+    var donacion = App.donaciones().find(function(d) { return d.id === idDonacion; });
+    if (!donacion) return;
+
+    // Si ya está abierto, cerrarlo
+    if (this._chatPanel) {
+      this._chatPanel.remove();
+      this._chatPanel = null;
+      return;
+    }
+
+    var mensajes = App.mensajes(idDonacion);
+    var perfil = App.usuarioActual();
+
+    // Panel de chat
+    var panel = document.createElement('div');
+    panel.className = 'chat-panel';
+
+    // Overlay
+    var overlay = document.createElement('div');
+    overlay.className = 'chat-overlay';
+    overlay.addEventListener('click', function() {
+      self._chatPanel.remove();
+      self._chatPanel = null;
+    });
+
+    // Contenedor del chat
+    var chatBox = document.createElement('div');
+    chatBox.className = 'chat-box';
+
+    // Header
+    var header = document.createElement('div');
+    header.className = 'chat-header';
+    header.innerHTML = '<h3>Chat</h3>'
+      + '<span class="chat-donacion-titulo">' + (donacion.categoria ? donacion.categoria.nombre : 'Donación') + '</span>'
+      + '<button type="button" class="chat-cerrar">✕</button>';
+
+    var cerrarBtn = header.querySelector('.chat-cerrar');
+    cerrarBtn.addEventListener('click', function() {
+      self._chatPanel.remove();
+      self._chatPanel = null;
+    });
+
+    chatBox.appendChild(header);
+
+    // Área de mensajes
+    var msgArea = document.createElement('div');
+    msgArea.className = 'chat-mensajes';
+
+    if (mensajes.length === 0) {
+      var vacio = document.createElement('div');
+      vacio.className = 'chat-vacio';
+      vacio.textContent = 'Sin mensajes aún. ¡Empezá la conversación!';
+      msgArea.appendChild(vacio);
+    } else {
+      for (var i = 0; i < mensajes.length; i++) {
+        var m = mensajes[i];
+        var esMio = perfil && m.remitente === perfil.id;
+        var bubble = document.createElement('div');
+        bubble.className = 'chat-bubble ' + (esMio ? 'chat-bubble-mio' : 'chat-bubble-otro');
+        bubble.innerHTML = '<div class="chat-bubble-texto">' + this._escapeHTML(m.texto) + '</div>'
+          + '<div class="chat-bubble-hora">' + new Date(m.fecha).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) + '</div>';
+        msgArea.appendChild(bubble);
+      }
+    }
+
+    chatBox.appendChild(msgArea);
+
+    // Sugerencias rápidas (día y franja)
+    var sugerencias = document.createElement('div');
+    sugerencias.className = 'chat-sugerencias';
+    var diasFranjas = [
+      '📅 Mañana por la mañana',
+      '📅 Mañana por la tarde',
+      '📅 Mañana por la noche',
+      '📅 Pasado mañana por la mañana',
+      '📅 Pasado mañana por la tarde'
+    ];
+    for (var j = 0; j < diasFranjas.length; j++) {
+      (function(dia) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chat-sugerencia';
+        btn.textContent = dia;
+        btn.addEventListener('click', function() {
+          self.enviarSugerencia(idDonacion, dia);
+        });
+        sugerencias.appendChild(btn);
+      })(diasFranjas[j]);
+    }
+
+    chatBox.appendChild(sugerencias);
+
+    // Input de mensaje
+    var inputArea = document.createElement('div');
+    inputArea.className = 'chat-input-area';
+
+    var input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'chat-input';
+    input.placeholder = 'Escribí un mensaje...';
+    input.setAttribute('aria-label', 'Mensaje');
+
+    var enviarBtn = document.createElement('button');
+    enviarBtn.type = 'button';
+    enviarBtn.className = 'chat-enviar';
+    enviarBtn.textContent = '→';
+
+    enviarBtn.addEventListener('click', function() {
+      var texto = input.value.trim();
+      if (!texto) return;
+      App.enviarMensaje(idDonacion, texto);
+      input.value = '';
+      self.chat(idDonacion); // Reabrir con el nuevo mensaje
+    });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        enviarBtn.click();
+      }
+    });
+
+    inputArea.appendChild(input);
+    inputArea.appendChild(enviarBtn);
+    chatBox.appendChild(inputArea);
+
+    panel.appendChild(overlay);
+    panel.appendChild(chatBox);
+    document.body.appendChild(panel);
+    this._chatPanel = panel;
+
+    // Scroll al final
+    setTimeout(function() {
+      msgArea.scrollTop = msgArea.scrollHeight;
+    }, 100);
+  },
+
+  enviarSugerencia: function(idDonacion, texto) {
+    App.enviarMensaje(idDonacion, texto);
+    this.toast('Sugerencia enviada');
+    this.chat(idDonacion);
+  },
+
+  _escapeHTML: function(texto) {
+    var div = document.createElement('div');
+    div.appendChild(document.createTextNode(texto));
+    return div.innerHTML;
   }
 };
