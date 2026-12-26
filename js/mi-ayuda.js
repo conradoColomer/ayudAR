@@ -52,6 +52,11 @@
       // Línea de tiempo de estados
       var timeline = UI.badgeEstado(d.estado);
 
+      var estadosChat = ['aceptada', 'retiro_ong', 'lleva_donante', 'buscando_moover', 'moover_asignado', 'en_camino'];
+      var btnEscribir = estadosChat.indexOf(d.estado) !== -1
+        ? '<button class="btn btn-escribir-ma" data-id="' + d.id + '" style="margin-top: 8px; width: 100%;">✉️ Escribir a la ONG</button>'
+        : '';
+
       card.innerHTML = '<div class="ma-card-header">'
         + '<span class="ma-card-icon">' + icono + '</span>'
         + '<div class="ma-card-info">'
@@ -64,7 +69,8 @@
         + '<div class="ma-card-timeline">'
         + '<span class="ma-card-estado"></span>'
         + '<span class="ma-card-fecha">' + new Date(d.fecha).toLocaleDateString('es-AR', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span>'
-        + '</div>';
+        + '</div>'
+        + btnEscribir;
 
       card.querySelector('.ma-card-estado').appendChild(timeline);
       contenedor.appendChild(card);
@@ -161,5 +167,13 @@
       }
     }
   }
+
+  // Botones "Escribir a la ONG" en tarjetas
+  document.querySelectorAll('.btn-escribir-ma').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = parseInt(btn.dataset.id);
+      UI.chat(id);
+    });
+  });
 
 })();

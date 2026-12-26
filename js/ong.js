@@ -52,7 +52,7 @@ function renderDonaciones() {
           <h3>${d.categoria ? d.categoria.icono + ' ' + d.categoria.nombre : 'Sin categoría'}</h3>
         </div>
         ${d.foto ? `<img src="${d.foto}" class="donacion-foto" alt="Foto de la donación">` : ''}
-        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}${d.estado !== 'publicada' && d.direccion ? ' — ' + d.direccion : ''}</div>
+        <div class="donacion-info">📍 ${d.barrio || 'Sin barrio'}${(d.estado === 'retiro_ong' || d.estado === 'lleva_donante') && d.direccion ? ' — ' + d.direccion : ''}</div>
         <div class="donacion-info">📅 ${fechaStr}</div>
         ${d.descripcion ? `<div class="donacion-desc">${d.descripcion}</div>` : ''}
         <div class="donacion-info" style="font-size: 0.8rem; color: var(--color-texto-claro);">${d.subcategoria || ''}</div>
@@ -65,6 +65,9 @@ function renderDonaciones() {
             </div>
           ` : ''}
         </div>
+        ${['publicada','aceptada','retiro_ong','lleva_donante','buscando_moover','moover_asignado','en_camino'].includes(d.estado) ? `
+          <button class="btn btn-escribir" data-escribir="${d.id}" style="margin-top: 8px; width: 100%;">✉️ Escribir</button>
+        ` : ''}
       </div>
     `;
   }).join('');
@@ -83,6 +86,14 @@ function renderDonaciones() {
       const id = parseInt(btn.dataset.id);
       const accion = btn.dataset.accion;
       manejarAccion(id, accion);
+    });
+  });
+
+  // Botón "Escribir"
+  lista.querySelectorAll('.btn-escribir').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = parseInt(btn.dataset.escribir);
+      UI.chat(id);
     });
   });
 }
